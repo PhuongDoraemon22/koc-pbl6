@@ -1,0 +1,102 @@
+{
+  "created": "2026-10-28",
+  "tool": "Built-in image_gen.imagegen",
+  "assets": [
+    {
+      "key": "terrace",
+      "ink": "light",
+      "type": "classic",
+      "file": "terrace-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A dreamlike Mediterranean garden terrace in painterly gouache with fine paper grain: peach stone balustrades and stairs descending through sage cypress trees, cream climbing roses, a distant lavender mountain and warm sunset haze. Lush but calm, old-world editorial elegance. Keep the upper third a quiet deep sage canopy so a centered cream HTML title is very readable; concentrate the sunlight and architectural details in the lower two thirds.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-6f0130a3-6667-41d9-b4e4-f791c5e36f96.png"
+    },
+    {
+      "key": "tide",
+      "ink": "dark",
+      "type": "poem",
+      "file": "tide-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. An exquisite sculptural coastal still life: a large pearlescent cream seashell, a curved translucent seafoam glass form and pale peach pebbles, resting beside rippling pale mint water. Soft lavender horizon and luminous cream sky in the upper third, generous quiet space for a dark plum HTML title. Natural photographic detail, delicate caustics, soft daylight, satin ceramic textures, poetic premium editorial art, the shell in the lower right.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-1fffa651-03df-423f-be9d-40fcf448a425.png"
+    },
+    {
+      "key": "nocturne",
+      "ink": "light",
+      "type": "classic",
+      "file": "nocturne-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A moonlit waterlily garden painted in layered gouache: deep plum and dark sage pond, elegant mint lily pads, cream and pale peach waterlilies in the lower half, a warm cream moon reflected in lilac water, tiny restrained star-like reflections. Dreamy botanical fine art, lush details near the lower edges, quiet deep plum upper third for a centered light title. Gentle paper grain, intimate cinematic glow.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-5ecbed27-6d90-4298-9ea2-27802ec892bf.png"
+    },
+    {
+      "key": "orchard",
+      "ink": "dark",
+      "type": "editorial",
+      "file": "orchard-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A radiant editorial botanical still life of a delicate branch with two ripe small peach-orange citrus fruits, one cut citrus, cream blossoms and sculptural sage leaves, a folded pale lavender linen cloth at the bottom. Warm butter cream painted background, graceful diagonal arrangement concentrated in lower half and right side. Beautiful photographic textures with painterly softness, sun-dappled shadows, generous quiet cream upper third for a dark plum title.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-afdb5184-513e-4c45-9e8d-05dd8b487985.png"
+    },
+    {
+      "key": "paperbloom",
+      "ink": "dark",
+      "type": "editorial",
+      "file": "paperbloom-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. An artful close-up arrangement of handmade paper flowers, oversized folded petals in dusty lavender, pale peach and mint, cream paper stems, layered curved sculptural paper leaves with visible delicate fibers. A beautifully directed tactile paper sculpture photograph, soft shadows, pale butter background, flowers concentrated in lower two thirds and the outer corners. Keep upper third spacious and calm for a dark title, elegant playfulness, no childish craft aesthetic.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-42a82feb-aa4d-45cc-9bc2-4b787b4cfdc6.png"
+    },
+    {
+      "key": "mobile",
+      "ink": "dark",
+      "type": "modern",
+      "file": "mobile-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A premium art-gallery still life of a delicately balanced hanging mobile: translucent peach glass discs, lilac crescents, mint frosted glass oval and tiny brushed brass connectors. Elegant arcs and equilibrium, a cream plinth below, background a soft matte lavender with warm directional daylight and subtle caustic shadows. Visual weight lower two thirds, quiet lavender upper third for a dark HTML title. Minimal yet richly tactile, museum-quality sculptural photography.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-69d21bf4-a1a0-4852-908b-2e1fc5b81a33.png"
+    },
+    {
+      "key": "dune",
+      "ink": "dark",
+      "type": "poem",
+      "file": "dune-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A serene surreal architectural landscape made from warm peach plaster, butter cream stairs, mint doorways and a single curved lavender arch, set in soft sand dunes under an airy pale peach sky. Beautiful material imperfections and long soft late-afternoon shadows, contemporary editorial architecture photograph with painterly warmth. Architecture mostly lower two thirds, upper third luminous and quiet for a dark plum title. Restrained and sophisticated, no human figures.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-f7496eee-cec8-4f8e-b506-5a4d8b550f4b.png"
+    },
+    {
+      "key": "aurora",
+      "ink": "light",
+      "type": "modern",
+      "file": "aurora-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. An expressive floating silk sculpture, a broad translucent iridescent ribbon in soft mint, lilac, blush peach and creamy light twisting into one elegant looping gesture over a deep matte plum background. Refined cinematic studio photography, luminous fabric grain, delicate layered translucency, subtle film texture. Gesture occupies the lower two thirds, upper third rich quiet plum for a light title. Soft and dreamlike rather than neon or chrome, distinct from a vase or garden scene.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-57d55885-15fd-448b-bbbc-2345df67bec9.png"
+    },
+    {
+      "key": "mosaic",
+      "ink": "dark",
+      "type": "modern",
+      "file": "mosaic-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A sophisticated abstract collage built from tactile torn paper, lavender wave forms, mint half-circles, peach sun discs and butter cream architectural blocks, arranged like a modernist seascape. Elegant cut-paper edges, slight raised dimensionality and natural shadows, off-white linen paper background. Rich visual rhythm in the lower two thirds, visually quiet cream upper third for a dark plum HTML title. Fine art editorial composition, balanced and optimistic.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-16047cdd-99ea-4def-b156-ac2991890e87.png"
+    },
+    {
+      "key": "meadow",
+      "ink": "light",
+      "type": "poem",
+      "file": "meadow-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. An impressionist wildflower meadow at lavender dusk, painted as exquisite tactile gouache with very fine print grain. Oversized peach poppies, pale cream cosmos and mint grasses fill the foreground, a soft winding path, distant sage hills and dusty purple twilight. Quiet deep plum-lavender sky in the upper third for a cream title; flowers and warm light remain in the lower two thirds. Lyrical, lush, sophisticated, softly cinematic, no figures.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-8ebaf88f-70f2-4b7a-bc99-70d14888413b.png"
+    },
+    {
+      "key": "coral",
+      "ink": "light",
+      "type": "editorial",
+      "file": "coral-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. An underwater dream garden as an exquisite hand-painted editorial art print: sculptural peach coral fans, pale lilac anemone forms, mint sea grasses, delicate cream sea flowers, deep teal and plum water with soft shafts of distant light. Tactile fine gouache and rich layers, organic graceful composition. Concentrate the coral garden below and around edges; upper third quiet deep plum-teal for a clear cream HTML title. Serene and sumptuous, no fish, no cartoon styling.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-659557db-91a3-4a8a-91d2-6a84060f78fb.png"
+    },
+    {
+      "key": "prism",
+      "ink": "dark",
+      "type": "modern",
+      "file": "prism-v1.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork for a Vietnamese creative marketing studio. Art direction: collectible contemporary art print, refined and tactile, beautiful material detail and layered depth. Same cohesive palette as a pastel studio: lavender #c9c3f2, mint #b5d8c5, peach #ffc9a8, butter #ffe7a3, deep plum #2b2a4c. This is only decorative artwork; the real campaign title will be a separate HTML overlay. Square edge-to-edge flat artwork, no mockup, no book, no shelf, no border, no typography, no letters, no numbers, no logo, no watermark, no people or actual labeled products. A luxurious sculptural still life of softly rounded translucent lilac glass prisms, a peach glass sphere, a small cream ceramic ring and a pale mint folded paper plane. A warm cream gallery backdrop with luminous refracted light and delicate shadows on lavender stone. High-end editorial photography with very fine grain and tactile imperfections. Objects occupy lower two thirds, spacious pale cream upper third for a dark plum title. Gentle, refined, no harsh neon or shiny chrome.",
+      "original": "C:\\Users\\bichu\\.codex\\generated_images\\01a17adc-b103-7a03-ba58-41e89b47b6f6\\exec-2d2c481e-8eb2-4a61-8f1d-680b9de1eb64.png"
+    }
+  ]
+}

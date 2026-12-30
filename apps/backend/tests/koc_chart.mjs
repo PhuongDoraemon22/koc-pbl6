@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {chartData,priceEngagementMap} from '../../web/static/js/marketing/koc-chart.js';
+
+const known={id:'known',display_name:'KOC tiếng Việt',avg_fee_million:0,engagement_rate:0,follower_count:0,platform:'TikTok',open_risks:1};
+const missing={id:'missing',display_name:'Chưa báo giá',avg_fee_million:null,engagement_rate:3,follower_count:12000,platform:'Facebook'};
+const invalid={id:'invalid',display_name:'<img src=x onerror=alert(1)>',avg_fee_million:'bad',engagement_rate:Infinity,follower_count:-1};
+assert.equal(chartData([known,missing,invalid]).axis,'fee');
+assert.deepEqual(chartData([known,missing,invalid]).points.map(r=>r.id),['known']);
+assert.equal(chartData([known,missing,invalid]).missingFee,2);
+assert.equal(chartData([known,missing,invalid]).missingER,1);
+const fallback=chartData([missing]);
+assert.equal(fallback.axis,'followers');assert.equal(fallback.automaticFallback,true);
+assert.equal(chartData([missing],'fee').points.length,0);
+assert.equal(chartData([{...missing,engagement_rate:null}]).points.length,0);
+assert.equal(chartData([{...known,avg_fee_million:' '}],'fee').points.length,0);
+assert.equal(chartData([{...known,avg_fee_million:-2}],'fee').points.length,0);
+const html=priceEngagementMap([known,missing,invalid],{shortlisted:new Set(['known'])});
+assert(html.includes('stroke-dasharray="4 3"'));
+assert(html.includes('r="3"'));
+assert(html.includes('data-koc="profile" data-id="known"'));
+assert(!html.includes('NaN')&&!html.includes('Infinity'));
+assert(!html.includes('<img src=x'));
+assert(html.includes('&lt;img'));
+assert(priceEngagementMap([missing]).includes('số người theo dõi'));
+assert(!priceEngagementMap([]).includes('<svg'));
+console.log('KOC chart: missing data, zero, nonfinite input, escaping and source semantics passed.');

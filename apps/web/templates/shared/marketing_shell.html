@@ -1,0 +1,54 @@
+<div class="marketing-app clay-workspace" data-role="marketing">
+  <aside class="clay-sidebar" id="studio-sidebar" aria-label="Thanh điều hướng Marketing">
+    <a class="studio-logo" href="/app" aria-label="KOC.AI - Trang tổng quan">KOC<b>.AI</b><span>STUDIO</span></a>
+    <div class="clay-sidebar-person">
+      <div class="clay-profile-orbit clay-profile-character" aria-hidden="true"><img class="clay-character-woman" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"><img class="clay-character-man" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"></div>
+      <b>Chào, {{ profile.full_name.split(' ')[-1] }}!</b><small>Không gian sáng tạo của bạn</small>
+    </div>
+    <p class="clay-nav-label">KHÔNG GIAN LÀM VIỆC</p>
+    <nav class="studio-nav" aria-label="Không gian Marketing">
+      {% for href, view, icon, label in [
+        ('#/overview', 'overview', 'house', 'Tổng quan'),
+        ('#/campaigns', 'campaigns', 'megaphone', 'Chiến dịch'),
+        ('#/kocs/discover', 'kocs', 'users-round', 'Khám phá KOC'),
+        ('#/ai/tools', 'ai', 'sparkles', 'Trợ lý AI Marketing'),
+        ('#/collaboration/dossiers', 'collaboration', 'handshake', 'Hợp tác'),
+        ('#/content/calendar', 'content', 'calendar-days', 'Nội dung & lịch'),
+        ('#/results/overview', 'results', 'chart-no-axes-combined', 'Kết quả & báo cáo')
+      ] %}
+      <a href="{{ href }}" data-studio-view="{{ view }}"><i data-lucide="{{ icon }}"></i><span>{{ label }}</span></a>
+      {% endfor %}
+      <button type="button" data-studio-tools aria-haspopup="dialog" aria-controls="studio-tools" aria-expanded="false"><i data-lucide="grid-2x2"></i><span>Tất cả công cụ</span><i data-lucide="chevron-right"></i></button>
+    </nav>
+    <div class="clay-sidebar-bottom">
+      {% include "shared/character_picker.html" %}
+      <a class="clay-sidebar-note" href="#/new-campaign"><span class="clay-note-symbol"><i data-lucide="sparkles"></i></span><b>Một ý tưởng mới?</b><small>Cùng biến ý tưởng thành chiến dịch.</small><span class="clay-note-link">Bắt đầu ngay <i data-lucide="arrow-right"></i></span></a>
+      <div class="clay-themes" role="group" aria-label="Sắc thái giao diện"><span>Sắc thái</span><button type="button" data-theme="light" aria-label="Tím pastel" title="Tím pastel"></button><button type="button" data-theme="forest" aria-label="Xanh kem" title="Xanh kem"></button><button type="button" data-theme="dark" aria-label="Xanh đêm" title="Xanh đêm"></button></div>
+    </div>
+  </aside>
+  <button class="clay-sidebar-scrim" type="button" data-clay-close-menu aria-label="Đóng điều hướng" hidden></button>
+  <div class="clay-workspace-body">
+    <header class="studio-header">
+      <div class="clay-toolbar-navigation"><button class="studio-icon clay-menu-toggle" type="button" data-clay-menu aria-controls="studio-sidebar" aria-expanded="false" aria-label="Mở điều hướng"><i data-lucide="menu"></i></button></div>
+      <div class="studio-header-tools">
+        <button class="clay-search-trigger" type="button" data-action="search" aria-label="Tìm chiến dịch"><i data-lucide="search"></i><span>Tìm kiếm chiến dịch...</span><kbd>/</kbd></button>
+        <a class="studio-icon studio-bell" href="#/notifications" data-studio-view="notifications" title="Thông báo" aria-label="Thông báo"><i data-lucide="bell"></i><span id="studio-unread" hidden></span></a>
+        <details class="studio-account" id="studio-account">
+          <summary aria-label="Tài khoản {{ profile.full_name }}"><span class="studio-avatar" aria-hidden="true"><img class="clay-character-woman" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"><img class="clay-character-man" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"></span><span class="studio-account-name">{{ profile.full_name }}</span><i data-lucide="chevron-down"></i></summary>
+          <div class="studio-account-menu card">
+            <div class="studio-account-identity"><span class="studio-avatar" aria-hidden="true"><img class="clay-character-woman" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"><img class="clay-character-man" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"></span><div><b>{{ profile.full_name }}</b><small>{{ profile.email }}</small></div></div>
+            <span class="studio-role chip">Marketing</span>
+            <div class="studio-account-appearance"><span>Sắc thái giao diện</span><div class="studio-themes clay-themes" role="group" aria-label="Sắc thái giao diện"><button type="button" data-theme="light" title="Tím pastel" aria-label="Tím pastel"></button><button type="button" data-theme="forest" title="Xanh kem" aria-label="Xanh kem"></button><button type="button" data-theme="dark" title="Xanh đêm" aria-label="Xanh đêm"></button></div></div>
+            <div class="studio-account-actions"><a class="studio-text-button" href="#/account"><i data-lucide="user-round"></i><span>Tài khoản</span><i data-lucide="chevron-right" aria-hidden="true"></i></a><button type="button" class="studio-logout" id="logout"><i data-lucide="log-out"></i><span>Đăng xuất</span></button></div>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="studio-main" id="main"><div id="studio-error" class="form-error" role="alert" hidden></div><div id="studio-content"><div class="studio-loading" role="status"><i data-lucide="loader-circle" class="is-spinning"></i>Đang mở không gian làm việc...</div></div></main>
+  </div>
+  <dialog class="card studio-tools-dialog" id="studio-tools" aria-labelledby="studio-tools-title">
+    <div class="dialog-title"><div><p class="studio-eyebrow">MỌI THỨ Ở ĐÚNG CHỖ</p><h2 id="studio-tools-title">Bạn muốn làm gì?</h2></div><button class="studio-icon" type="button" data-close-dialog aria-label="Đóng công cụ"><i data-lucide="x"></i></button></div>
+    <label class="studio-search"><i data-lucide="search"></i><span class="sr-only">Tìm công cụ</span><input type="search" placeholder="Tìm lịch, hợp đồng, báo cáo…" maxlength="80"></label>
+    <div class="studio-tool-shortcuts" role="group" aria-label="Lối tắt thường dùng"></div><div class="studio-tool-groups"></div>
+  </dialog>
+</div>

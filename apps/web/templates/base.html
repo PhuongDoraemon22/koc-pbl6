@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{ title }}{% if title != 'KOC.AI' %} | KOC.AI{% endif %}</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ asset_url('css/studio.css') }}" />
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ asset_url('css/clay.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/clay-experience.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/clay-pages.css') }}" />
+    {% block theme_styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ asset_url('css/clay-controls.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/clay-illustrations.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/ai-assistant.css') }}" />
+    <link rel="stylesheet" href="{{ asset_url('css/number-inputs.css') }}" />
+    <script src="{{ asset_url('js/lucide.min.js') }}" defer></script>
+    <script src="{{ asset_url('js/clay-shell.js') }}" defer></script>
+    <script src="{{ asset_url('js/clay-experience.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    {% include "shared/clay_filters.html" %}
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    {% block content %}{% endblock %}
+    {% if profile is not defined %}
+    <div class="clay-public-themes clay-themes" role="group" aria-label="Chọn sắc thái giao diện">
+      <button type="button" data-theme="light" aria-label="Tím pastel" title="Tím pastel"></button>
+      <button type="button" data-theme="forest" aria-label="Xanh kem" title="Xanh kem"></button>
+      <button type="button" data-theme="dark" aria-label="Xanh đêm" title="Xanh đêm"></button>
+    </div>
+    {% endif %}
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

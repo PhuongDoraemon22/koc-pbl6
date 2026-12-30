@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set is_studio = profile.role == 'marketing' and profile.company_id %}
+{% block body_class %}workspace-page workspace-role-{{ profile.role }}{% if is_studio %} marketing-page{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ asset_url('css/report-visuals.css') }}">{% if profile.role == 'system_admin' %}<link rel="stylesheet" href="{{ asset_url('css/koc-imports.css') }}"><link rel="stylesheet" href="{{ asset_url('css/ai-datasets.css') }}">{% endif %}{% if profile.role == 'business_admin' %}<link rel="stylesheet" href="{{ asset_url('css/members.css') }}">{% endif %}<link rel="stylesheet" href="{{ asset_url('css/marketing.css') }}"><link rel="stylesheet" href="{{ asset_url('css/marketing-workbench.css') }}"><link rel="stylesheet" href="{{ asset_url('css/campaigns.css') }}"><link rel="stylesheet" href="{{ asset_url('css/operations.css') }}">{% if is_studio %}<link rel="stylesheet" href="{{ asset_url('css/marketing-home.css') }}"><link rel="stylesheet" href="{{ asset_url('css/marketing-inspiration.css') }}"><link rel="stylesheet" href="{{ asset_url('css/scenarios.css') }}"><link rel="stylesheet" href="{{ asset_url('css/kocs.css') }}"><link rel="stylesheet" href="{{ asset_url('css/marketing-workspace.css') }}"><link rel="stylesheet" href="{{ asset_url('css/marketing-refinements.css') }}"><link rel="stylesheet" href="{{ asset_url('css/campaign-shelf.css') }}">{% endif %}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset_url('js/marketing.js' if is_studio else 'js/workspace.js') }}"></script>{% endblock %}
+{% block theme_styles %}<link rel="stylesheet" href="{{ asset_url('css/campaign-studio.css') }}">{% if is_studio %}<link rel="stylesheet" href="{{ asset_url('css/marketing-welcome.css') }}">{% else %}<link rel="stylesheet" href="{{ asset_url('css/role-home.css') }}">{% endif %}<link rel="stylesheet" href="{{ asset_url('css/workspace-surfaces.css') }}"><link rel="stylesheet" href="{{ asset_url('css/product-ux.css') }}">{% endblock %}
+{% block content %}
+{% if is_studio %}
+{% include "shared/marketing_shell.html" %}
+{% else %}
+<div class="app" data-role="{{ profile.role }}" data-workspace-active="{{ 'true' if profile.company_id or profile.role == 'system_admin' else 'false' }}" {% if profile.role == 'business_admin' %}data-members-module="{{ asset_url('js/members.js') }}"{% endif %}>
+  <aside id="sidebar" class="clay-sidebar">
+    <a class="logo" href="/app">KOC<b>.AI</b></a>
+    <div class="me"><div class="clay-profile-orbit clay-profile-character" aria-hidden="true"><img class="clay-character-woman" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"><img class="clay-character-man" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"></div><div><b>{{ profile.full_name }}</b><span>{{ role_label }}</span></div></div>
+    <nav class="workspace-nav" aria-label="Không gian làm việc">
+      <button class="nv on" type="button" data-view="overview"><i data-lucide="sparkles"></i>Tổng quan</button>
+      {% set nav = {
+        'marketing_manager': {
+          'primary': [('campaign-review','clipboard-check','Duyệt chiến dịch & ngân sách'),('alerts','bell-ring','Cảnh báo chủ động'),('portfolio','megaphone','Tất cả chiến dịch'),('manual','handshake','Nghiệp vụ Marketing')],
+          'groups': [
+            ('Kiểm soát & phê duyệt', [('risks','shield-alert','Rủi ro'),('payments-review','wallet','Duyệt thanh toán'),('content-review','list-checks','Duyệt nội dung'),('monitoring','git-compare-arrows','Theo dõi sau duyệt'),('sla','clock','Hồ sơ chờ & SLA'),('delegations','user-round-check','Ủy quyền')]),
+            ('Hiệu quả & báo cáo', [('analysis','chart-no-axes-combined','Hiệu quả'),('weekly','calendar-range','Báo cáo tuần'),('audit','scroll-text','Lịch sử quyết định')]),
+          ]
+        },
+        'business_admin': {
+          'primary': [('company','building-2','Doanh nghiệp'),('members','users','Nhân sự'),('campaign-review','clipboard-check','Duyệt chiến dịch & ngân sách'),('alerts','bell-ring','Cảnh báo chủ động'),('brands','palette','Thương hiệu')],
+          'groups': [
+            ('Quyền & chính sách', [('legal','files','Hồ sơ pháp lý'),('permissions','key-round','Vai trò & quyền'),('budget-limits','chart-pie','Hạn mức nhóm'),('rules','sliders-horizontal','Quy tắc & ngân sách'),('delegations','user-round-check','Ủy quyền cấp cao')]),
+            ('Chiến dịch & kiểm soát', [('portfolio','megaphone','Toàn bộ chiến dịch'),('content-review','list-checks','Duyệt nội dung'),('payments-review','wallet','Duyệt thanh toán'),('audit','scroll-text','Nhật ký quyết định')]),
+          ]
+        },
+        'system_admin': {
+          'primary': [('applications','clipboard-check','Xét duyệt đăng ký'),('koc-data','database','Kho dữ liệu KOC'),('ai-data','tags','Kiểm tra nhãn nội dung')],
+          'groups': [
+            ('Quản trị hệ thống', [('tenants','building-2','Doanh nghiệp'),('system-users','users','Người dùng hệ thống'),('legal','files','Giấy tờ cập nhật'),('policies','settings','Chính sách'),('health','activity','Sức khỏe hệ thống'),('broadcasts','megaphone','Thông báo nền tảng'),('audit','scroll-text','Nhật ký hệ thống')]),
+          ]
+        }
+      }.get(profile.role, {'primary': [], 'groups': []}) %}
+      {% for view, icon, label in nav.primary %}<button class="nv" type="button" data-view="{{ view }}"><i data-lucide="{{ icon }}"></i>{{ label }}</button>{% endfor %}
+      {% for title, items in nav.groups %}<details class="workspace-nav-group"><summary><i data-lucide="folder-kanban" aria-hidden="true"></i><span>{{ title }}</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="workspace-nav-group-items">{% for view, icon, label in items %}<button class="nv" type="button" data-view="{{ view }}"><i data-lucide="{{ icon }}"></i>{{ label }}</button>{% endfor %}</div></details>{% endfor %}
+      <button class="nv" type="button" data-view="account"><i data-lucide="user-round"></i>Tài khoản</button>
+    </nav>
+    <div class="mood"><span>Sắc thái</span><div><button type="button" data-theme="light" class="theme-light" title="Sáng" aria-label="Giao diện sáng"></button><button type="button" data-theme="dark" class="theme-dark" title="Tối" aria-label="Giao diện tối"></button><button type="button" data-theme="forest" class="theme-forest" title="Xanh lá" aria-label="Giao diện xanh lá"></button></div></div>
+    {% include "shared/character_picker.html" %}
+    <button class="nv logout-button" id="logout" type="button"><i data-lucide="log-out"></i>Đăng xuất</button>
+  </aside>
+  <main class="workspace-main" id="main">
+    <div class="mobile-bar"><button class="icon-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" title="Mở menu" aria-label="Mở menu"><i data-lucide="menu"></i></button><span class="lgo">KOC<b>.AI</b></span></div>
+    <header class="clay-role-toolbar"><div><b>Không gian làm việc</b><small>{{ role_label }}</small></div><div class="clay-role-toolbar-actions"><button class="studio-icon" type="button" data-clay-view="notifications" aria-label="Thông báo" title="Thông báo"><i data-lucide="bell"></i></button><button class="studio-icon" type="button" data-clay-view="account" aria-label="Tài khoản" title="Tài khoản"><i data-lucide="user-round"></i></button></div></header>
+    <div id="workspace-error" class="form-error" role="alert" hidden></div><div id="workspace-content" aria-live="polite"><div class="loading-state">Đang tải không gian làm việc...</div></div>
+  </main>
+</div>
+<dialog class="card" id="review-dialog"><div class="dialog-title"><h2>Hồ sơ doanh nghiệp</h2><button class="icon-btn" type="button" data-close-dialog title="Đóng" aria-label="Đóng"><i data-lucide="x"></i></button></div><div id="review-content"></div></dialog>
+{% if profile.role == 'business_admin' %}{% include "shared/members_panel.html" %}{% endif %}
+{% endif %}
+{% endblock %}

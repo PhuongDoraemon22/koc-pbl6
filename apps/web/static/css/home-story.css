@@ -1,0 +1,2151 @@
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #d9d3f4;
+  border-bottom: 1px solid #2b2a4c25;
+}
+.home-header .landing-nav {
+  height: 76px;
+  padding-inline: 22px;
+}
+.nav-signup-short {
+  display: none;
+}
+.home-story {
+  position: relative;
+}
+.story-stage {
+  width: 100%;
+  overflow: clip;
+  background: #d9d3f4;
+}
+.story-chapters {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+}
+.story-chapters > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  color: #53516f;
+  font-size: 12px;
+  text-decoration: none;
+}
+.story-chapters > a:hover,
+.story-chapters > a[aria-current] {
+  color: var(--ink);
+}
+.story-chapters > a[aria-current] {
+  font-weight: 600;
+}
+.chapter-number {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid var(--ln);
+  border-radius: 50%;
+  background: var(--pn);
+  color: var(--ink);
+  font-size: 10px;
+}
+[aria-current] > .chapter-number {
+  background: var(--e);
+}
+.story-progress {
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: #2b2a4c24;
+  overflow: hidden;
+}
+.story-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0.02);
+  transform-origin: left;
+}
+.story-canvas {
+  position: relative;
+  width: calc(100% - 44px);
+  max-width: 1320px;
+  padding: 0;
+  isolation: isolate;
+}
+.story-scene {
+  position: relative;
+  scroll-margin-top: 96px;
+  isolation: isolate;
+}
+.home-story:not(.is-pinned) .story-scene:not(.story-idea)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  background: var(--scene-paper);
+  transform: translateX(-50%);
+}
+.story-idea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 690px;
+  padding: 65px 0 90px;
+  isolation: isolate;
+}
+.story-idea .marketing-copy {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 100%);
+  max-width: none;
+  text-align: center;
+}
+.story-idea .hero-wordmark {
+  font-size: 26px;
+}
+.story-idea .hero-wordmark > span {
+  font-size: 18px;
+}
+.story-idea .marketing-headline {
+  width: min(880px, 100%);
+  margin: 14px auto 24px;
+  font-size: 112px;
+  line-height: 1.06;
+  font-weight: 800;
+}
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+  animation: campaign-arrive 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-title-line:last-child {
+  margin-top: 9px;
+  animation-delay: 100ms;
+}
+.story-idea .marketing-headline em {
+  padding: 0 13px 5px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--d);
+  box-shadow: var(--clay-shadow-sm);
+  rotate: -4deg;
+}
+.story-idea .hero-copy {
+  max-width: 550px;
+  margin: 22px auto;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.story-idea .hero-copy strong {
+  font-weight: 600;
+}
+.story-idea .hero-copy > span {
+  font-size: 11px;
+}
+.story-idea .hero-actions {
+  justify-content: center;
+}
+.story-idea .hero-actions > .btn:first-child {
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--e);
+}
+.hero-backdrop {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  overflow: hidden;
+  background: #d9d3f4;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.campaign-stripe {
+  position: absolute;
+  top: 24%;
+  left: -8%;
+  width: 116%;
+  height: 44%;
+  border-block: 2px solid #2b2a4c18;
+  background: #f4b6c8;
+  transform: rotate(-6deg);
+}
+.campaign-watermark {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #2b2a4c28;
+  font:
+    800 290px/1 'Be Vietnam Pro',
+    sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hero-edition {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.hero-stamp {
+  position: absolute;
+  z-index: 6;
+  right: 24px;
+  bottom: 180px;
+  display: grid;
+  place-items: center;
+  width: 134px;
+  height: 134px;
+  color: var(--ink);
+  font:
+    800 19px/1.2 'Be Vietnam Pro',
+    sans-serif;
+  text-align: center;
+  text-decoration: none;
+  filter: drop-shadow(4px 5px 0 var(--ink));
+  transform: rotate(12deg);
+  transition: transform 220ms ease;
+}
+.hero-stamp::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--d);
+  clip-path: polygon(
+    50% 0%,
+    61% 10%,
+    75% 7%,
+    80% 22%,
+    94% 27%,
+    90% 42%,
+    100% 50%,
+    90% 61%,
+    94% 75%,
+    79% 80%,
+    73% 94%,
+    59% 90%,
+    50% 100%,
+    39% 90%,
+    25% 94%,
+    20% 79%,
+    6% 73%,
+    10% 59%,
+    0% 50%,
+    10% 39%,
+    6% 25%,
+    21% 20%,
+    27% 6%,
+    41% 10%
+  );
+}
+.hero-stamp svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 6px auto 0;
+}
+.hero-stamp:hover,
+.hero-stamp:focus-visible {
+  transform: rotate(-6deg) scale(1.06);
+}
+.hero-stamp:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+.hero-spark {
+  position: absolute;
+  left: 12%;
+  bottom: 34%;
+  color: var(--ink);
+  transform: rotate(-12deg);
+}
+.hero-spark svg {
+  width: 60px;
+  height: 60px;
+  stroke-width: 2.5px;
+}
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hero-scroll-cue > svg {
+  width: 17px;
+  height: 17px;
+}
+@keyframes campaign-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(35px) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+.story-cast {
+  inset: 0;
+  width: 100%;
+  height: 690px;
+  z-index: 5;
+  pointer-events: none;
+}
+.story-portrait {
+  width: 170px;
+}
+.story-portrait > .ldp {
+  width: 100%;
+}
+.story-cast .portrait-one {
+  left: 15px;
+  top: 125px;
+}
+.story-cast .portrait-two {
+  right: 12px;
+  top: 110px;
+}
+.story-cast .portrait-three {
+  left: 80px;
+  bottom: 90px;
+}
+.story-cast .badge-fit {
+  left: 12px;
+  top: 60px;
+  font-size: 12px;
+}
+.story-cast .badge-risk {
+  right: 15px;
+  bottom: 25px;
+  font-size: 12px;
+}
+.story-scene-heading {
+  grid-column: 1 / -1;
+}
+.story-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 500;
+}
+.story-kicker svg {
+  width: 17px;
+  height: 17px;
+}
+.story-scene-heading h2 {
+  margin-top: 13px;
+  font-size: 56px;
+  line-height: 1.07;
+}
+.story-scene-heading h2 em {
+  font-style: normal;
+  background: var(--d);
+  padding: 0 5px 3px;
+}
+.story-scene-heading > p {
+  margin: 12px 0 0;
+  color: #53516f;
+  font-size: 14px;
+}
+.scene-print {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scene-print > span {
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px #2b2a4c24;
+  font:
+    800 150px/1 'Be Vietnam Pro',
+    sans-serif;
+  white-space: nowrap;
+}
+.scene-print > b {
+  position: absolute;
+  top: 24px;
+  right: 10px;
+  color: transparent;
+  -webkit-text-stroke: 1px #2b2a4c60;
+  font:
+    800 76px/1 'Be Vietnam Pro',
+    sans-serif;
+}
+.story-match {
+  --scene-paper: #e3efe7;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 42px 76px;
+  min-height: 760px;
+  padding: 70px 0 90px;
+}
+.story-match > .story-scene-heading {
+  grid-column: 1;
+  max-width: 540px;
+}
+.story-match .story-scene-heading h2 {
+  font-size: 72px;
+  line-height: 1.05;
+}
+.story-match .story-scene-heading h2 em {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 8px 5px 0;
+  background: none;
+}
+.story-match .story-scene-heading h2 em::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px -6px 0 -8px;
+  background: var(--e);
+  transform: rotate(-3deg);
+}
+.story-match .story-scene-heading > p {
+  max-width: 390px;
+  margin-top: 26px;
+  line-height: 1.85;
+}
+.story-match .scene-print > span {
+  font-size: 116px;
+  opacity: 0.65;
+}
+.story-match .scene-print > b {
+  display: none;
+}
+.brief-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+  min-height: 270px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-3deg);
+}
+.brief-paper::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 38px);
+  width: 76px;
+  height: 25px;
+  background: #b5d8c5d9;
+  transform: rotate(-6deg);
+}
+.brief-paper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  background: var(--e);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.paper-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #2b2a4c65;
+  font-size: 9px;
+  font-weight: 600;
+}
+.paper-topline > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.paper-topline svg {
+  width: 16px;
+  height: 16px;
+}
+.paper-topline small {
+  color: #65617e;
+  font-size: 9px;
+  font-weight: 400;
+}
+.brief-paper h3 {
+  margin: 12px 0;
+  font-size: 26px;
+  line-height: 1.25;
+}
+.brief-paper h3 em {
+  font-style: normal;
+  background: var(--d);
+  padding: 0 3px;
+}
+.brief-paper dl {
+  margin: 0;
+}
+.brief-paper dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 5px 0;
+  border-top: 1px dashed #2b2a4c40;
+}
+.brief-paper dt {
+  color: #65617e;
+  font-size: 10px;
+}
+.brief-paper dd {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+}
+.paper-signoff {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 9px;
+}
+.paper-signoff svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.selection-paper {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-width: 0;
+  padding: 16px 0;
+}
+.selection-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.selection-caption > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.selection-caption > small {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 400;
+  color: #65617e;
+}
+.casting-art {
+  position: absolute;
+  inset: 50px 0 100px;
+  pointer-events: none;
+}
+.casting-mat {
+  position: absolute;
+  top: 28px;
+  bottom: 65px;
+  left: 19%;
+  right: 12%;
+  background: var(--a);
+  transform: rotate(-7deg);
+}
+.casting-mat::before,
+.casting-mat::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  background: #ffe7a3bb;
+}
+.casting-mat::before {
+  left: -20px;
+  top: 25px;
+  transform: rotate(-28deg);
+}
+.casting-mat::after {
+  right: -18px;
+  bottom: 20px;
+  transform: rotate(-28deg);
+}
+.casting-word {
+  position: absolute;
+  bottom: -4px;
+  left: 18%;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #2b2a4c75;
+  font:
+    800 88px/1 'Be Vietnam Pro',
+    sans-serif;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+}
+.casting-seal {
+  position: absolute;
+  z-index: 6;
+  top: 30px;
+  right: 1%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--d);
+  box-shadow: 3px 3px 0 var(--ink);
+  font:
+    800 14px/1.15 'Be Vietnam Pro',
+    sans-serif;
+  text-align: center;
+  transform: rotate(12deg);
+}
+.casting-seal > svg {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 4px;
+}
+.selection-portraits {
+  position: relative;
+  height: 460px;
+  margin: 18px 0 28px;
+}
+.selection-portraits img {
+  position: absolute;
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 7px solid #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.selection-portraits > img:nth-child(1) {
+  top: 210px;
+  left: 0;
+  width: 27%;
+  transform: rotate(-12deg);
+}
+.selection-portraits > img:nth-child(2) {
+  top: 25px;
+  left: 29%;
+  width: 45%;
+  transform: rotate(6deg);
+}
+.selection-portraits > img:nth-child(3) {
+  top: 235px;
+  right: 0;
+  width: 24%;
+  transform: rotate(8deg);
+}
+.selection-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #2b2a4c65;
+}
+.selection-reasons li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.selection-reasons svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.selection-paper > p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.selection-paper > p > svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.story-team {
+  --scene-paper: #f4dce6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px minmax(0, 1fr);
+  gap: 26px 45px;
+  padding: 64px 0 80px;
+}
+.story-team > .story-scene-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.campaign-paper {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 320px;
+  height: 350px;
+  padding: 12px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--pn);
+  box-shadow: var(--clay-shadow-sm);
+}
+.campaign-paper::before,
+.campaign-paper::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--c);
+  transform: rotate(-5deg);
+  transform-origin: bottom left;
+}
+.campaign-paper::after {
+  background: var(--pn);
+  transform: none;
+}
+.campaign-tab {
+  position: absolute;
+  top: -25px;
+  left: -2px;
+  padding: 5px 10px;
+  border: 1px solid var(--ln);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--c);
+  font-size: 10px;
+  font-weight: 600;
+}
+.campaign-cover {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  object-position: 50% 48%;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 96%,
+    85% 99%,
+    70% 96%,
+    55% 100%,
+    40% 96%,
+    25% 100%,
+    10% 96%,
+    0 100%
+  );
+}
+.campaign-miniatures {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 106px;
+  padding-top: 13px;
+}
+.campaign-miniatures > img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-7deg);
+}
+.campaign-miniatures > img:nth-child(2) {
+  transform: translateY(5px) rotate(3deg);
+}
+.campaign-miniatures > img:nth-child(3) {
+  transform: rotate(9deg);
+}
+.campaign-caption {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--ink);
+  text-align: center;
+}
+.campaign-caption > span {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+}
+.campaign-caption > b {
+  display: block;
+  margin-top: 5px;
+  font:
+    800 23px/1.2 'Be Vietnam Pro',
+    sans-serif;
+}
+.campaign-caption > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--mu);
+  font-size: 9px;
+}
+.team-paper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  box-shadow: var(--clay-shadow-sm);
+}
+.team-role-icon {
+  flex: none;
+  padding-top: 2px;
+}
+.team-role-icon > svg {
+  width: 25px;
+  height: 25px;
+}
+.role-action {
+  display: block;
+  margin-bottom: 5px;
+  font:
+    800 23px/1.15 'Be Vietnam Pro',
+    sans-serif;
+}
+.role-order {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 9px;
+  opacity: 0.5;
+}
+.team-paper h3 {
+  font:
+    600 12px/1.3 'Be Vietnam Pro',
+    sans-serif;
+}
+.team-paper p {
+  margin: 6px 0 0;
+  font-size: 11px;
+}
+.team-paper-1 {
+  grid-column: 1;
+  grid-row: 2;
+  transform: rotate(-3deg);
+}
+.team-paper-2 {
+  grid-column: 3;
+  grid-row: 2;
+  transform: rotate(3deg);
+}
+.team-paper-3 {
+  grid-column: 1;
+  grid-row: 3;
+  transform: rotate(2deg);
+}
+.team-paper-4 {
+  grid-column: 3;
+  grid-row: 3;
+  transform: rotate(-2deg);
+}
+.story-finale {
+  --scene-paper: #ffe7a3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 740px;
+  padding: 70px 0 100px;
+  isolation: isolate;
+}
+.finale-backdrop {
+  position: absolute;
+  z-index: -2;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--d);
+  transform: translateX(-50%);
+}
+.home-story:not(.is-pinned) .story-scene.story-finale::before {
+  z-index: -3;
+}
+.record-band {
+  position: absolute;
+  top: 35%;
+  right: -10%;
+  width: 58%;
+  height: 190px;
+  background: #b5d8c575;
+  transform: rotate(-12deg);
+}
+.finale-record {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 48%;
+  max-width: 600px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+.vinyl-disc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 77%;
+  aspect-ratio: 1;
+  border: 3px solid #232234;
+  border-radius: 50%;
+  background: #252435;
+  box-shadow: 9px 11px 0 #2b2a4c40;
+  isolation: isolate;
+}
+.record-artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+}
+.record-sleeve {
+  position: absolute;
+  z-index: 2;
+  top: 18%;
+  left: 1%;
+  width: 56%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: var(--c);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-8deg);
+}
+.sleeve-topline {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+}
+.sleeve-topline > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.sleeve-photo {
+  position: absolute;
+  top: 15%;
+  right: 0;
+  width: 70%;
+  height: 75%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.sleeve-title {
+  position: absolute;
+  left: 6%;
+  bottom: 12%;
+  font:
+    800 62px/1 'Be Vietnam Pro',
+    sans-serif;
+}
+.sleeve-title > span {
+  display: table;
+  padding: 1px 4px 3px;
+  background: var(--c);
+}
+.sleeve-title > span:first-child {
+  background: var(--d);
+}
+.sleeve-edition {
+  position: absolute;
+  left: 6%;
+  bottom: 4%;
+  font-size: 8px;
+  font-weight: 600;
+}
+.vinyl-disc::before {
+  content: '';
+  position: absolute;
+  inset: 2%;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+}
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+}
+.vinyl-grooves > span {
+  position: absolute;
+  inset: calc(5% + var(--groove) * 2.35%);
+  border: 1px solid #66617e75;
+  border-radius: 50%;
+}
+.vinyl-grooves > span:nth-child(3n) {
+  border-color: #ffffff24;
+}
+.vinyl-label {
+  position: absolute;
+  inset: 27%;
+  overflow: hidden;
+  border: 2px solid #171626;
+  border-radius: 50%;
+  background: var(--e);
+}
+.vinyl-brand {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  right: 0;
+  font:
+    800 13px/1.3 'Be Vietnam Pro',
+    sans-serif;
+  text-align: center;
+}
+.vinyl-brand > b {
+  margin-left: 5px;
+  font:
+    500 8px 'Be Vietnam Pro',
+    sans-serif;
+}
+.vinyl-label > img {
+  position: absolute;
+  top: 17%;
+  left: 17%;
+  width: 66%;
+  height: 66%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+.vinyl-edition {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  font-size: 7px;
+  font-weight: 700;
+  text-align: center;
+}
+.vinyl-spindle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 2.6%;
+  aspect-ratio: 1;
+  border: 2px solid #171626;
+  border-radius: 50%;
+  background: var(--d);
+  transform: translate(-50%, -50%);
+}
+.record-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 20px 8px 0;
+}
+.record-caption > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.record-caption > span > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.record-caption > b {
+  grid-column: 1;
+  font:
+    800 23px/1.2 'Be Vietnam Pro',
+    sans-serif;
+}
+.record-caption > small {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: #65617e;
+  font-size: 9px;
+}
+.finale-copy {
+  position: relative;
+  z-index: 1;
+  width: 46%;
+  max-width: 610px;
+}
+.finale-copy h2 {
+  margin-top: 20px;
+  font-size: 88px;
+  line-height: 1.05;
+}
+.finale-copy h2 em {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 10px 8px 0;
+  font-style: normal;
+}
+.finale-copy h2 em::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px -6px 0 -10px;
+  background: var(--e);
+  transform: rotate(-3deg);
+}
+.finale-copy > p {
+  margin: 30px 0 28px;
+  color: #53516f;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.finale-copy > .btn {
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 62px;
+  padding: 12px 18px 12px 24px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 5px 5px 0 #fff;
+  font-size: 14px;
+}
+.finale-copy > .btn > svg {
+  width: 28px;
+  height: 28px;
+}
+.finale-workshop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  width: max-content;
+  max-width: 100%;
+  margin: 24px 0 0;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+.finale-workshop > svg {
+  width: 16px;
+  height: 16px;
+}
+.finale-details {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+  min-height: 34px;
+  margin: 10px 0 0;
+  color: #65617e;
+  font-size: 11px;
+  text-decoration: none;
+}
+.finale-details > svg {
+  width: 14px;
+  height: 14px;
+}
+.story-footnote {
+  display: none;
+  height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--mu);
+  font-size: 11px;
+}
+.story-footnote > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mu);
+  text-decoration: none;
+}
+.story-footnote svg {
+  width: 14px;
+  height: 14px;
+}
+.story-page-number {
+  white-space: nowrap;
+}
+.is-pinned .story-canvas {
+  --scene-content-top: 258px;
+  --selection-top: 26px;
+  --casting-photo-y: 140;
+  --casting-photo-scale: 1.45;
+  --casting-side-y: 338;
+  --casting-side-scale: 0.76;
+  --casting-slot: 500px;
+  --team-second-row: 174px;
+  --team-photo-offset: 145;
+  --team-photo-scale: 0.36;
+  height: calc(100svh - 190px);
+  min-height: 570px;
+  max-height: 780px;
+}
+.is-pinned .story-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+.is-pinned .story-idea .marketing-copy {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+.is-pinned .story-portrait > .ldp {
+  width: 100%;
+  transform: translate(
+    calc(var(--hero-pointer-x, 0px) * var(--portrait-depth, 1)),
+    calc(var(--hero-pointer-y, 0px) * var(--portrait-depth, 1))
+  );
+  transition: transform 500ms ease-out;
+}
+.portrait-two {
+  --portrait-depth: -0.7;
+}
+.portrait-three {
+  --portrait-depth: 0.55;
+}
+.is-pinned .story-scene-heading {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+}
+.is-pinned .story-scene-heading h2 {
+  font-size: 56px;
+}
+.is-pinned .story-match > .story-scene-heading {
+  top: 58px;
+  width: 44%;
+  max-width: 580px;
+}
+.is-pinned .story-match > .story-scene-heading h2 {
+  font-size: 72px;
+}
+.is-pinned .story-team > .story-scene-heading h2 {
+  font-size: 52px;
+}
+.is-pinned .brief-paper {
+  position: absolute;
+  top: 390px;
+  left: 0;
+  width: 43%;
+}
+.is-pinned .selection-paper {
+  position: absolute;
+  top: var(--selection-top);
+  left: 49%;
+  right: 1%;
+  padding: 0;
+}
+.is-pinned .selection-portraits {
+  height: var(--casting-slot);
+  margin: 0;
+  visibility: hidden;
+}
+.is-pinned .story-team > .story-scene-heading {
+  margin: 0;
+}
+.is-pinned .campaign-paper {
+  position: absolute;
+  left: calc(50% - 160px);
+  top: var(--scene-content-top);
+}
+.is-pinned .campaign-miniatures {
+  visibility: hidden;
+}
+.is-pinned .team-paper {
+  position: absolute;
+  width: 258px;
+  min-height: 122px;
+  padding: 16px;
+}
+.is-pinned .team-paper h3 {
+  font-size: 11px;
+}
+.is-pinned .team-paper-1 {
+  left: 12px;
+  top: calc(var(--scene-content-top) + 10px);
+}
+.is-pinned .team-paper-2 {
+  right: 12px;
+  top: calc(var(--scene-content-top) + 10px);
+}
+.is-pinned .team-paper-3 {
+  left: 12px;
+  top: calc(var(--scene-content-top) + var(--team-second-row));
+}
+.is-pinned .team-paper-4 {
+  right: 12px;
+  top: calc(var(--scene-content-top) + var(--team-second-row));
+}
+.is-pinned .story-finale {
+  display: flex;
+  align-items: center;
+}
+.is-pinned .story-cast,
+.is-pinned .story-cast .ldp {
+  will-change: transform;
+}
+.is-pinned .story-footnote {
+  display: flex;
+}
+.is-pinned[data-active-scene='0'] .story-footnote [data-story-next] {
+  visibility: hidden;
+}
+.campaign-solutions .solutions-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 40px;
+  margin: 24px 0 44px;
+}
+.section-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+}
+.home-page .campaign-solutions h2 {
+  margin: 15px 0 0;
+  font-size: 52px;
+}
+.campaign-solutions h2 em {
+  font-style: normal;
+  color: #6558bb;
+}
+.solutions-heading > p {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.campaign-features {
+  gap: 32px;
+}
+.campaign-features .feature-card {
+  padding: 22px 0 12px;
+  border-top: 3px solid var(--ink);
+}
+.feature-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.feature-symbol {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-6deg);
+  transition: transform 220ms ease;
+}
+.feature-card:nth-child(even) .feature-symbol {
+  transform: rotate(6deg);
+}
+.feature-card:hover .feature-symbol {
+  transform: rotate(0deg) translateY(-4px);
+}
+.feature-symbol > svg {
+  width: 28px;
+  height: 28px;
+}
+.feature-index {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+  font:
+    800 50px/1 'Be Vietnam Pro',
+    sans-serif;
+}
+.campaign-features .feature-card h3 {
+  font-size: 23px;
+  line-height: 1.3;
+}
+.campaign-features .feature-card p {
+  font-size: 13px;
+}
+.home-page .campaign-signoff {
+  padding: 65px 0;
+  background: var(--e);
+}
+.campaign-signoff h2 {
+  margin-top: 15px;
+  font-size: 48px;
+  line-height: 1.15;
+}
+.campaign-signoff p {
+  max-width: 560px;
+  font-size: 13px;
+}
+
+@media (min-width: 1024px) and (max-height: 850px) {
+  .is-pinned .story-canvas {
+    --scene-content-top: 222px;
+    --casting-photo-y: 100;
+    --casting-photo-scale: 1.16;
+    --casting-side-y: 270;
+    --casting-side-scale: 0.63;
+    --casting-slot: 390px;
+    --team-second-row: 155px;
+    --team-photo-offset: 125;
+    --team-photo-scale: 0.32;
+  }
+  .is-pinned .story-scene-heading h2 {
+    font-size: 48px;
+  }
+  .is-pinned .story-team > .story-scene-heading h2 {
+    font-size: 46px;
+  }
+  .is-pinned .story-match > .story-scene-heading {
+    top: 40px;
+  }
+  .is-pinned .story-match > .story-scene-heading h2 {
+    font-size: 60px;
+  }
+  .is-pinned .brief-paper {
+    top: 310px;
+    min-height: 244px;
+    padding: 16px;
+  }
+  .is-pinned .campaign-paper {
+    height: 310px;
+  }
+  .is-pinned .campaign-cover {
+    height: 108px;
+  }
+  .is-pinned .campaign-miniatures {
+    height: 80px;
+  }
+  .is-pinned .team-paper {
+    min-height: 120px;
+  }
+  .is-pinned .role-action {
+    font-size: 21px;
+  }
+  .is-pinned .finale-copy h2 {
+    font-size: 64px;
+  }
+  .is-pinned .finale-copy > p {
+    margin: 20px auto;
+  }
+  .hero-stamp {
+    right: 0;
+    bottom: 110px;
+    width: 96px;
+    height: 96px;
+    font-size: 14px;
+  }
+  .hero-stamp svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+  }
+  .story-idea .marketing-headline {
+    width: min(740px, 100%);
+    margin: 12px auto 18px;
+    font-size: 90px;
+  }
+  .story-idea .hero-copy {
+    margin: 14px auto;
+    font-size: 13px;
+  }
+  .story-idea .hero-workshop-link {
+    margin-top: 10px;
+  }
+  .is-pinned .story-idea .marketing-copy {
+    top: 45%;
+  }
+}
+@media (min-width: 1024px) and (max-height: 759px) {
+  .story-idea {
+    min-height: 570px;
+    padding: 32px 0 80px;
+  }
+  .story-cast {
+    height: 570px;
+  }
+  .story-cast .portrait-one {
+    top: 95px;
+  }
+  .story-cast .portrait-two {
+    top: 95px;
+  }
+  .story-cast .badge-fit {
+    top: 35px;
+  }
+}
+@media (max-width: 1350px) {
+  .story-idea .marketing-headline {
+    width: min(700px, 100%);
+    font-size: 88px;
+  }
+  .story-idea .marketing-copy {
+    width: min(760px, 100%);
+  }
+  .hero-stamp {
+    right: 0;
+    bottom: 115px;
+    width: 96px;
+    height: 96px;
+    font-size: 14px;
+  }
+  .hero-stamp svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+  }
+  .hero-spark {
+    left: 8%;
+  }
+}
+@media (max-width: 1150px) {
+  .is-pinned .team-paper {
+    width: 228px;
+    padding: 15px;
+  }
+  .is-pinned .finale-copy {
+    width: 46%;
+  }
+  .is-pinned .finale-copy h2 {
+    font-size: 64px;
+  }
+  .is-pinned .story-match > .story-scene-heading {
+    width: 44%;
+  }
+  .is-pinned .story-match > .story-scene-heading h2 {
+    font-size: 58px;
+  }
+  .is-pinned .story-canvas {
+    --casting-photo-scale: 1.16;
+    --casting-side-scale: 0.63;
+  }
+  .sleeve-title {
+    font-size: 52px;
+  }
+  .sleeve-topline,
+  .sleeve-edition {
+    font-size: 7px;
+  }
+  .story-idea .marketing-headline {
+    width: min(660px, 100%);
+    font-size: 82px;
+  }
+  .story-cast .ldp {
+    width: 120px;
+  }
+  .story-cast .portrait-three {
+    width: 90px;
+    left: 40px;
+  }
+  .story-cast .ldb {
+    font-size: 10px;
+  }
+  .story-team {
+    column-gap: 28px;
+  }
+}
+@media (max-width: 1023px) {
+  .story-canvas {
+    display: flex;
+    flex-direction: column;
+  }
+  .story-idea {
+    min-height: 0;
+    padding: 18px 0 86px;
+  }
+  .story-idea .marketing-copy {
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+    text-align: center;
+  }
+  .hero-edition,
+  .hero-stamp,
+  .hero-spark {
+    display: none;
+  }
+  .campaign-watermark {
+    bottom: -20px;
+    font-size: 190px;
+  }
+  .story-idea .marketing-headline {
+    font-size: 76px;
+  }
+  .story-idea .hero-actions {
+    justify-content: center;
+  }
+  .story-cast {
+    position: relative;
+    order: -1;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    height: 100px;
+    margin: 16px 0 0;
+  }
+  .story-cast .ldp {
+    position: static;
+    width: 76px;
+    padding: 4px 4px 13px;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .story-cast .story-portrait {
+    position: static;
+    width: auto;
+    flex: none;
+  }
+  .story-cast .ldp img {
+    margin-bottom: 0;
+  }
+  .story-cast figcaption,
+  .story-cast .ldb {
+    display: none;
+  }
+  .story-match {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    min-height: 0;
+  }
+  .story-match > .story-scene-heading {
+    grid-column: 1 / -1;
+    max-width: 620px;
+  }
+  .story-match .story-scene-heading h2 {
+    font-size: 62px;
+  }
+  .selection-paper {
+    grid-row: 2;
+  }
+  .selection-caption {
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+  .selection-caption > small {
+    margin-left: 26px;
+  }
+  .selection-portraits {
+    height: 390px;
+  }
+  .casting-word {
+    font-size: 62px;
+  }
+  .casting-seal {
+    width: 76px;
+    height: 76px;
+    font-size: 12px;
+  }
+  .casting-seal > svg {
+    width: 20px;
+    height: 20px;
+  }
+  .selection-reasons {
+    gap: 5px;
+  }
+  .selection-reasons li {
+    flex-direction: column;
+    font-size: 9px;
+    text-align: center;
+  }
+  .brief-paper {
+    align-self: center;
+    width: calc(100% - 16px);
+    justify-self: center;
+  }
+  .story-finale {
+    min-height: 680px;
+  }
+  .finale-copy h2 {
+    font-size: 62px;
+  }
+  .finale-copy > p {
+    font-size: 14px;
+  }
+  .vinyl-brand {
+    font-size: 10px;
+  }
+  .vinyl-brand > b,
+  .vinyl-edition {
+    font-size: 6px;
+  }
+  .sleeve-title {
+    font-size: 36px;
+  }
+  .sleeve-topline {
+    padding-bottom: 3px;
+    font-size: 6px;
+  }
+  .sleeve-topline > svg {
+    width: 12px;
+    height: 12px;
+  }
+  .sleeve-edition {
+    font-size: 6px;
+  }
+  .record-caption > b {
+    font-size: 20px;
+  }
+  .story-scene-heading h2 {
+    font-size: 44px;
+  }
+  .story-team {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .campaign-paper {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: center;
+    margin: 20px 0;
+    height: 350px;
+  }
+  .team-paper {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .campaign-solutions .solutions-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .solutions-heading > p {
+    max-width: 440px;
+  }
+  .campaign-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .home-header .landing-nav {
+    height: 68px;
+    padding-inline: 18px;
+  }
+  .story-chapters {
+    height: 52px;
+    gap: 8px;
+  }
+  .story-chapters > a {
+    gap: 5px;
+    font-size: 10px;
+  }
+  .chapter-number {
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+  .story-canvas {
+    width: calc(100% - 36px);
+  }
+  .story-idea {
+    padding-top: 12px;
+    padding-bottom: 70px;
+  }
+  .story-idea .hero-wordmark {
+    font-size: 21px;
+  }
+  .story-idea .hero-wordmark > span {
+    font-size: 15px;
+  }
+  .story-idea .marketing-headline {
+    margin: 14px auto 19px;
+    font-size: 52px;
+  }
+  .story-idea .marketing-headline em {
+    padding-inline: 7px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .hero-title-line:last-child {
+    margin-top: 7px;
+  }
+  .story-idea .hero-copy {
+    margin: 18px auto;
+    font-size: 12px;
+  }
+  .story-idea .hero-copy > span {
+    font-size: 10px;
+  }
+  .story-cast {
+    height: 96px;
+    margin-top: 12px;
+  }
+  .story-cast .ldp {
+    width: 78px;
+  }
+  .campaign-watermark {
+    font-size: 140px;
+    bottom: -8px;
+  }
+  .hero-scroll-cue {
+    bottom: 12px;
+    font-size: 10px;
+  }
+  .home-page .campaign-solutions h2 {
+    font-size: 34px;
+  }
+  .campaign-features {
+    gap: 24px;
+  }
+  .campaign-features .feature-card h3 {
+    font-size: 18px;
+  }
+  .campaign-features .feature-card p {
+    font-size: 12px;
+  }
+  .feature-symbol {
+    width: 48px;
+    height: 48px;
+  }
+  .feature-symbol > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .feature-index {
+    font-size: 36px;
+  }
+  .campaign-signoff h2 {
+    font-size: 34px;
+  }
+  .campaign-signoff > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .story-scene {
+    scroll-margin-top: 84px;
+  }
+  .story-match {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 48px 0;
+    border-top: 1px solid var(--ln);
+  }
+  .story-scene-heading h2 {
+    font-size: 36px;
+  }
+  .story-match .story-scene-heading h2 {
+    font-size: 52px;
+  }
+  .story-match .story-scene-heading > p {
+    margin-top: 22px;
+  }
+  .story-match .scene-print > span {
+    display: none;
+  }
+  .story-scene-heading > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .story-kicker {
+    font-size: 11px;
+  }
+  .brief-paper {
+    grid-row: 3;
+    width: calc(100% - 20px);
+    margin: 12px 0;
+    transform: rotate(-2deg);
+  }
+  .brief-paper h3 {
+    font-size: 24px;
+  }
+  .selection-paper {
+    grid-column: 1;
+    padding: 8px 0 0;
+  }
+  .selection-caption {
+    font-size: 10px;
+  }
+  .selection-portraits {
+    height: 390px;
+    margin-top: 28px;
+    margin-bottom: 20px;
+  }
+  .casting-art {
+    inset: 50px 0 130px;
+  }
+  .casting-word {
+    font-size: 68px;
+  }
+  .selection-portraits > img:nth-child(1) {
+    top: 210px;
+  }
+  .selection-portraits > img:nth-child(2) {
+    top: 25px;
+    left: 22%;
+    width: 55%;
+  }
+  .selection-portraits > img:nth-child(3) {
+    top: 245px;
+  }
+  .selection-reasons {
+    gap: 6px;
+  }
+  .selection-reasons li {
+    flex-direction: row;
+    font-size: 10px;
+  }
+  .story-team {
+    padding: 48px 0;
+    gap: 18px;
+    border-top: 1px solid var(--ln);
+  }
+  .team-paper {
+    display: block;
+    padding: 14px;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .team-paper h3 {
+    font-size: 11px;
+  }
+  .team-paper p {
+    font-size: 10px;
+  }
+  .team-role-icon {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .team-role-icon > svg {
+    width: 21px;
+    height: 21px;
+  }
+  .role-action {
+    font-size: 20px;
+  }
+  .campaign-paper {
+    width: min(320px, calc(100% - 24px));
+  }
+  .story-finale {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 40px 0 42px;
+    border-top: 1px solid var(--ln);
+  }
+  .record-band {
+    top: 90px;
+    right: -5%;
+    width: 110%;
+    height: 120px;
+  }
+  .finale-record {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(100% - 22px);
+    max-width: 400px;
+    margin: 0 auto 36px;
+    transform: none;
+  }
+  .sleeve-title {
+    font-size: 38px;
+  }
+  .vinyl-brand > b {
+    display: none;
+  }
+  .finale-copy {
+    width: 100%;
+    max-width: none;
+  }
+  .finale-copy h2 {
+    font-size: 54px;
+  }
+  .finale-copy > p {
+    font-size: 14px;
+    margin: 26px 0;
+  }
+  .finale-copy > .btn {
+    font-size: 13px;
+  }
+  .scene-print > span {
+    font-size: 90px;
+    bottom: 6px;
+  }
+  .scene-print > b {
+    font-size: 48px;
+    top: 12px;
+    opacity: 0.4;
+  }
+  .story-match .scene-print > b,
+  .story-team .scene-print > b {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .home-header .landing-nav {
+    padding-inline: 16px;
+  }
+  .story-chapters {
+    gap: 5px;
+  }
+  .story-chapters > a {
+    gap: 4px;
+    font-size: 9px;
+  }
+  .story-cast {
+    height: 74px;
+    gap: 18px;
+  }
+  .story-cast .ldp {
+    width: 61px;
+    border-width: 2px;
+  }
+  .story-scene-heading h2 {
+    font-size: 32px;
+  }
+  .finale-copy h2 {
+    font-size: 46px;
+  }
+  .vinyl-brand {
+    font-size: 8px;
+  }
+  .vinyl-brand > b {
+    display: none;
+  }
+  .vinyl-edition {
+    font-size: 5px;
+  }
+  .sleeve-title {
+    font-size: 30px;
+  }
+  .record-caption > span,
+  .record-caption > small {
+    font-size: 8px;
+  }
+  .record-caption > b {
+    font-size: 18px;
+  }
+  .story-match .story-scene-heading h2 {
+    font-size: 44px;
+  }
+  .selection-reasons li {
+    font-size: 9px;
+  }
+  .selection-caption {
+    font-size: 9px;
+  }
+  .casting-word {
+    font-size: 60px;
+  }
+  .selection-portraits {
+    height: 340px;
+  }
+  .selection-portraits > img:nth-child(1) {
+    top: 180px;
+  }
+  .selection-portraits > img:nth-child(3) {
+    top: 205px;
+  }
+}
+@media (max-width: 380px) {
+  .story-idea .marketing-headline {
+    font-size: 44px;
+  }
+  .hero-scroll-cue {
+    bottom: 8px;
+  }
+  .campaign-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-header .btn {
+    white-space: nowrap;
+  }
+  .nav-signup-long {
+    display: none;
+  }
+  .nav-signup-short {
+    display: inline;
+  }
+}
+@media (max-width: 350px) {
+  .story-idea .marketing-headline {
+    font-size: 40px;
+  }
+  .home-page .campaign-solutions h2 {
+    font-size: 29px;
+  }
+  .campaign-signoff h2 {
+    font-size: 30px;
+  }
+}

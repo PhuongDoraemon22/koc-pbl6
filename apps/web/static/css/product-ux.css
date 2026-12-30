@@ -1,0 +1,433 @@
+/* Small, route-scoped UX refinements. Base clay surfaces and controls stay themed. */
+body.product-ux-surface {
+  --product-line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --product-soft: color-mix(in srgb, var(--pn) 84%, var(--bg));
+  --product-accent: color-mix(in srgb, var(--ac) 72%, var(--ink));
+  --product-focus: color-mix(in srgb, var(--ac) 46%, transparent);
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) {
+  min-width: 0;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) :is(.studio-loading, .loading-state, .empty-state, .studio-empty) {
+  min-height: 96px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--pn);
+  box-shadow: var(--clay-shadow-sm);
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) [aria-busy='true'] {
+  cursor: progress;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) :is(.form-error, [role='alert']):not([hidden]) {
+  padding: 11px 15px;
+  border-radius: 16px;
+  box-shadow: var(--clay-inset);
+  line-height: 1.55;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) :is(.btn, .studio-icon, .studio-text-button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--product-focus);
+  outline-offset: 3px;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) .workbench-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 18px;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) .workbench-breadcrumb [aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+body.product-ux-surface :is(#studio-content, #workspace-content) :is(.workbench-tabs, .campaign-workspace-tabs, .koc-directory-tabs, .koc-profile-tabs) {
+  scrollbar-width: thin;
+}
+
+body.product-ux-surface #studio-content .campaign-workspace-heading {
+  align-items: center;
+}
+
+body.product-ux-surface #studio-content .campaign-ai-entry {
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+body.product-ux-surface #studio-content #koc-workspace {
+  display: grid;
+  gap: 16px;
+}
+
+body.product-ux-surface #studio-content .koc-summary {
+  gap: 10px;
+  margin: 16px 0;
+}
+
+body.product-ux-surface #studio-content .workbench-cards {
+  gap: 14px;
+}
+
+body.product-ux-surface #studio-content .koc-result {
+  gap: 12px;
+  padding: 16px;
+}
+
+body.product-ux-surface #studio-content .koc-result-name h3 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+body.product-ux-surface #studio-content .koc-tags {
+  gap: 6px;
+}
+
+body.product-ux-surface #studio-content .koc-mini-stats > div {
+  padding: 10px 11px;
+  border-radius: 16px;
+  background: var(--product-soft);
+  box-shadow: var(--clay-inset);
+}
+
+body.product-ux-surface #studio-content .koc-mini-stats dt {
+  font-size: 11px;
+}
+
+body.product-ux-surface #studio-content .koc-mini-stats dd {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+body.product-ux-surface #studio-content .koc-source-note {
+  margin: -5px 0 2px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  align-items: start;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+body.product-ux-surface #studio-content .ai-candidate {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--ln) 50%, transparent);
+  border-radius: 24px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--f) 72%, white), var(--pn));
+  box-shadow: var(--clay-shadow-sm), inset 0 1px 0 color-mix(in srgb, white 72%, transparent);
+}
+
+body.product-ux-surface #studio-content .ai-candidate-heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 11px;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-heading .koc-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+body.product-ux-surface #studio-content .ai-candidate-heading h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-heading small,
+body.product-ux-surface #studio-content .ai-candidate-categories {
+  color: var(--mu);
+  overflow-wrap: anywhere;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-rank {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--ln) 56%, transparent);
+  border-radius: 50%;
+  background: var(--pn);
+  box-shadow: var(--clay-shadow-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-categories {
+  margin: 0;
+  font-size: 12px;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-stats > div {
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 16px;
+  background: var(--product-soft);
+  box-shadow: var(--clay-inset);
+}
+
+body.product-ux-surface #studio-content .ai-candidate-stats dt,
+body.product-ux-surface #studio-content .ai-candidate-stats small {
+  color: var(--mu);
+  font-size: 11px;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-stats dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-reason {
+  padding: 12px 14px;
+  border-left: 3px solid var(--ac);
+  border-radius: 0 14px 14px 0;
+  background: color-mix(in srgb, var(--c) 48%, var(--pn));
+}
+
+body.product-ux-surface #studio-content .ai-candidate-reason h4,
+body.product-ux-surface #studio-content .ai-candidate-reason p {
+  margin: 0;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-reason h4 {
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-reason p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-more {
+  font-size: 12px;
+}
+
+body.product-ux-surface #studio-content .ai-candidate-more > summary {
+  color: var(--product-accent);
+}
+
+body.product-ux-surface #studio-content .ai-candidate .campaign-row-actions {
+  gap: 8px;
+  margin-top: 2px;
+}
+
+body.product-ux-surface #studio-content #koc-price-map {
+  min-width: 0;
+}
+
+body.product-ux-surface #studio-content .koc-scatter svg {
+  max-height: 360px;
+}
+
+body.product-ux-surface #studio-content .koc-scatter g[role='button'] {
+  cursor: pointer;
+}
+
+body.product-ux-surface #studio-content .koc-scatter g[data-koc-cluster] text {
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+body.product-ux-surface #studio-content .koc-map-cluster-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+body.product-ux-surface #studio-content .koc-map-cluster-note[hidden] {
+  display: none;
+}
+
+body.product-ux-surface #studio-content .koc-map-missing [data-map-koc][hidden] {
+  display: none;
+}
+
+body.product-ux-surface #studio-content .koc-map-legend {
+  gap: 8px 14px;
+}
+
+body.product-ux-surface #studio-content .koc-profile-heading h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.03em;
+}
+
+body.product-ux-surface #studio-content .ai-written-draft {
+  max-width: 980px;
+  margin: 18px auto;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--ln) 50%, transparent);
+  border-radius: 26px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--f) 72%, white), var(--pn));
+  box-shadow: var(--clay-shadow-sm), inset 0 1px 0 color-mix(in srgb, white 72%, transparent);
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scenes {
+  margin: 18px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--product-line);
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scene-card {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--ln) 46%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 55%, var(--pn)), var(--pn));
+  box-shadow: var(--clay-shadow-sm), inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scene-card > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scene-card > header > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 5px;
+  min-width: 0;
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scene-card > header small {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+  color: var(--mu);
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-scene-editor {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--pn) 95%, var(--bg));
+  box-shadow: var(--clay-inset);
+  font: 12px/1.7 'Be Vietnam Pro', sans-serif;
+  resize: vertical;
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-full-text {
+  margin: 12px 0 18px;
+  padding: 12px 0;
+  border-block: 1px solid var(--product-line);
+}
+
+body.product-ux-surface #studio-content .ai-shotlist-full-text > summary {
+  cursor: pointer;
+  color: var(--product-accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+body.product-ux-surface #studio-content .ai-brief-output {
+  min-height: 360px;
+  padding: 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pn) 95%, var(--bg));
+  box-shadow: var(--clay-inset);
+  font: 13px/1.8 'Be Vietnam Pro', sans-serif;
+  resize: vertical;
+}
+
+body.product-ux-surface #studio-content .ai-written-draft .campaign-row-actions {
+  gap: 8px;
+}
+
+body.product-ux-surface #workspace-content .top h1 {
+  letter-spacing: -0.025em;
+}
+
+body.product-ux-surface #workspace-content .tb {
+  overflow-x: auto;
+  border-radius: 20px;
+  background: var(--pn);
+  box-shadow: var(--clay-shadow-sm);
+}
+
+body.product-ux-surface #workspace-content table {
+  min-width: 620px;
+}
+
+body.product-ux-surface #workspace-content th {
+  color: var(--mu);
+  font-size: 12px;
+}
+
+body.product-ux-surface #workspace-content :is(.workspace-nav-group, .workspace-nav-group-items) {
+  border-color: var(--product-line);
+}
+
+body.product-ux-surface #workspace-content .workspace-nav-group summary {
+  border-radius: 16px;
+}
+
+@media (max-width: 720px) {
+  body.product-ux-surface #studio-content :is(.campaign-workspace-heading, .studio-page-heading) {
+    align-items: flex-start;
+    padding-bottom: 15px;
+  }
+
+  body.product-ux-surface #studio-content .campaign-workspace-actions {
+    justify-content: flex-start;
+  }
+
+  body.product-ux-surface #studio-content .ai-shotlist-scene-card > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body.product-ux-surface #studio-content .ai-written-draft {
+    padding: 14px;
+  }
+
+  body.product-ux-surface #studio-content .ai-brief-output {
+    min-height: 300px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.product-ux-surface :is(#studio-content, #workspace-content) * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}

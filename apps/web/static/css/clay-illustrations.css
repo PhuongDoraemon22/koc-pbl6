@@ -1,0 +1,276 @@
+/* Illustration placement is scoped to the six generated scenes. */
+.clay-illustration {
+  --illustration-tone: var(--a);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  min-width: 0;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.clay-illustration[data-clay-scene='creators'] { --illustration-tone: var(--c); }
+.clay-illustration[data-clay-scene='campaigns'] { --illustration-tone: var(--b); }
+.clay-illustration[data-clay-scene='reports'] { --illustration-tone: var(--f); }
+.clay-illustration[data-clay-scene='content'] { --illustration-tone: var(--e); }
+.clay-illustration[data-clay-scene='teamwork'] { --illustration-tone: var(--d); }
+
+/* A soft color wash and contact shadow give the cutout a place in the layout. */
+.clay-illustration::before,
+.clay-illustration::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.clay-illustration::before {
+  inset: 9% 2% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 58%,
+    color-mix(in srgb, var(--illustration-tone) 66%, transparent),
+    color-mix(in srgb, var(--illustration-tone) 30%, transparent) 55%,
+    transparent 74%);
+}
+
+.clay-illustration::after {
+  inset: auto 19% 9%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%);
+  filter: blur(3px);
+}
+
+.clay-illustration > img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px color-mix(in srgb, var(--ink) 10%, transparent));
+}
+
+/* Copy and commands form one group; the scene occupies the other column. */
+.workspace-page .clay-illustrated-heading {
+  --function-tint: var(--a);
+  --function-ink: var(--ink);
+  --function-muted: color-mix(in srgb, var(--ink) 84%, var(--function-tint));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 280px);
+  grid-template-areas: 'copy art' 'actions art';
+  align-items: center;
+  gap: 12px 32px;
+  min-width: 0;
+  padding: 26px 32px;
+  border: 1px solid color-mix(in srgb, var(--function-tint) 55%, white);
+  border-radius: 28px;
+  color: var(--function-ink);
+  background:
+    radial-gradient(ellipse at 12% 0%, #ffffff52, transparent 65%),
+    linear-gradient(112deg,
+      color-mix(in srgb, var(--function-tint) 74%, var(--pn)),
+      var(--function-tint) 62%,
+      color-mix(in srgb, var(--function-tint) 92%, var(--ink)));
+  box-shadow: 2px 8px 15px -5px var(--clay-shadow-color),
+    inset 2px 3px 6px #ffffff8a,
+    inset -2px -3px 8px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.workspace-page .clay-illustrated-heading:has(> [data-clay-scene='creators']),
+.workspace-page .clay-illustrated-heading:has(> [data-clay-scene='teamwork']) {
+  --function-tint: var(--c);
+}
+
+.workspace-page .clay-illustrated-heading:has(> [data-clay-scene='content']) {
+  --function-tint: var(--e);
+}
+
+.workspace-page .clay-illustrated-heading:has(> [data-clay-scene='reports']) {
+  --function-tint: var(--f);
+}
+
+.clay-illustrated-heading > :first-child {
+  grid-area: copy;
+  align-self: end;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+  overflow-wrap: anywhere;
+}
+
+.clay-illustrated-heading > :first-child > p:not(.studio-eyebrow):not(.people-company) {
+  max-width: 56ch;
+  margin: 8px 0 0;
+  color: var(--function-muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.clay-illustrated-heading :is(.studio-eyebrow, .people-company) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 10px !important;
+  padding: 5px 10px;
+  border: 1px solid #ffffff66;
+  border-radius: 11px;
+  color: var(--function-muted);
+  background: #ffffff38;
+  font-size: 10px !important;
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: .04em;
+}
+
+.clay-illustrated-heading h1 {
+  color: var(--function-ink);
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+
+.clay-illustrated-heading > :first-child > small {
+  display: block;
+  margin-top: 8px;
+  color: var(--function-muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.clay-illustrated-heading > .clay-illustration {
+  grid-area: art;
+  justify-self: center;
+  width: 100%;
+  height: 192px;
+}
+
+.clay-illustrated-heading > .clay-illustration::before {
+  inset: -2% -8% -25% -5%;
+  border: 1px solid #ffffff55;
+  border-radius: 48% 48% 0 0;
+  background: linear-gradient(145deg, #ffffff40, #ffffff08);
+  box-shadow: inset 2px 3px 8px #ffffff38;
+  rotate: -6deg;
+}
+
+.clay-illustrated-heading > .clay-illustration::after {
+  inset: auto 13% 0;
+  height: 12%;
+  filter: blur(4px);
+}
+
+.clay-illustrated-heading > .clay-illustration > img {
+  height: 216px;
+  translate: 0 6px;
+  filter: drop-shadow(0 10px 8px color-mix(in srgb, var(--ink) 18%, transparent));
+}
+
+.clay-illustrated-heading > :last-child {
+  grid-area: actions;
+  align-self: start;
+  justify-self: start;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.clay-illustrated-heading > :is(.studio-heading-actions, .people-actions) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+/* Equal, centered illustration space keeps the feature cards balanced. */
+.home-page .home-feature-grid .feature-topline {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 196px;
+  margin-bottom: 20px;
+}
+
+.home-feature-grid .clay-illustration {
+  width: min(100%, 220px);
+  height: 196px;
+}
+
+.home-page .home-feature-grid .feature-index {
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  align-self: start;
+}
+
+@media (max-width: 1100px) {
+  .workspace-page .clay-illustrated-heading {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 12px 24px;
+    padding: 24px 26px;
+  }
+
+  .clay-illustrated-heading > .clay-illustration {
+    height: 168px;
+  }
+
+  .clay-illustrated-heading > .clay-illustration > img {
+    height: 190px;
+  }
+}
+
+@media (max-width: 700px) {
+  .workspace-page .clay-illustrated-heading {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    grid-template-areas: 'copy art' 'actions actions';
+    gap: 16px;
+    padding: 20px;
+    border-radius: 23px;
+  }
+
+  .clay-illustrated-heading > :first-child {
+    align-self: center;
+  }
+
+  .clay-illustrated-heading > .clay-illustration {
+    height: 132px;
+  }
+
+  .clay-illustrated-heading > .clay-illustration > img {
+    height: 144px;
+  }
+
+  .home-page .home-feature-grid .feature-topline {
+    min-height: 180px;
+    margin-bottom: 16px;
+  }
+
+  .home-feature-grid .clay-illustration {
+    width: min(100%, 208px);
+    height: 180px;
+  }
+}
+
+@media (max-width: 360px) {
+  .workspace-page .clay-illustrated-heading {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 14px 12px;
+    padding: 18px;
+  }
+
+  .clay-illustrated-heading > .clay-illustration {
+    height: 110px;
+  }
+
+  .clay-illustrated-heading > .clay-illustration > img {
+    height: 112px;
+  }
+
+  .clay-illustrated-heading :is(.studio-eyebrow, .people-company) {
+    padding: 4px 7px;
+    font-size: 9px !important;
+  }
+}

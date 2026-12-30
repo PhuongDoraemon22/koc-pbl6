@@ -1,0 +1,19 @@
+<div class="home-studio-preview" aria-label="Minh họa cách làm việc trong studio">
+  <article class="home-preview-welcome">
+    <span class="clay-pill"><i data-lucide="coffee" aria-hidden="true"></i>CHÀO MỘT NGÀY ĐẦY Ý TƯỞNG</span>
+    <h3>Một chút cảm hứng.<br><em>Một bước tiến mới.</em></h3>
+    <p>Đặt điều bạn muốn kể vào đây.<br>Cùng tìm người kể câu chuyện ấy.</p>
+    <img src="/static/images/clay-creator-v1.png" alt="Nhân vật nữ với sổ ý tưởng và tai nghe tím" width="1536" height="1024" loading="lazy">
+    <span class="home-preview-note"><i data-lucide="heart" aria-hidden="true"></i>Mỗi người một chất.</span>
+  </article>
+  <article class="home-preview-plan">
+    <div class="home-preview-topline"><span><i data-lucide="notebook-pen" aria-hidden="true"></i>BÀN Ý TƯỞNG CỦA ĐỘI</span><span>Minh họa</span></div>
+    <h3>Chuyện hay bắt đầu<br>từ một kế hoạch rõ ràng.</h3>
+    <ol class="home-preview-checklist">
+      {% for symbol, title, body in [('lightbulb', 'Đặt chất riêng lên bàn', 'Mục tiêu, câu chuyện và người bạn muốn chạm tới.'), ('scan-search', 'Tìm người cùng tần số', 'Xem hồ sơ, nội dung và lý do phù hợp.'), ('handshake', 'Cùng làm nên khác biệt', 'Thống nhất kế hoạch, ngân sách và trách nhiệm.')] %}
+      <li><span><i data-lucide="{{ symbol }}" aria-hidden="true"></i></span><div><b>{{ title }}</b><p>{{ body }}</p></div><i data-lucide="check" aria-hidden="true"></i></li>
+      {% endfor %}
+    </ol>
+    <div class="home-preview-signoff"><span><i data-lucide="sparkles" aria-hidden="true"></i>AI phân tích, giải thích.</span><b>Bạn giữ quyền quyết định.</b></div>
+  </article>
+</div>

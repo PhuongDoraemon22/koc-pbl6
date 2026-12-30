@@ -1,0 +1,45 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "examples": 435,
+  "gallery_kocs": 269,
+  "features_sha256": "0940f5623d4646c01ef7b13328c03a5779beb4895688d13b9288f5515f2ac536",
+  "dataset_digest": "67e46de0d9942929d9d64864128bba7bf5b79ffe8a1bc050c52386c5e2a69970",
+  "evaluation": {
+    "validation": {
+      "e5": {
+        "kocs": 32,
+        "top1_hits": 21,
+        "relevant_of_top3": 45,
+        "top3_hits": 24
+      },
+      "hybrid": {
+        "kocs": 32,
+        "top1_hits": 25,
+        "relevant_of_top3": 78,
+        "top3_hits": 31
+      }
+    },
+    "test": {
+      "e5": {
+        "kocs": 28,
+        "top1_hits": 13,
+        "relevant_of_top3": 36,
+        "top3_hits": 20
+      },
+      "hybrid": {
+        "kocs": 28,
+        "top1_hits": 22,
+        "relevant_of_top3": 64,
+        "top3_hits": 24
+      }
+    }
+  },
+  "download_sha256": "8e08c9b35b70831eda1656b61942ea5cb36d9e5ed0ecad315d59c405802adac4",
+  "checked_at": "2026-12-30T02:04:14.441833+00:00",
+  "cpu_reproduced": true,
+  "opencl_reference_sha256": "0812a9cadef5ec9413597cee3dc6ca5f802609eb97141857fe1f327a70a50562",
+  "max_abs_weight_difference_vs_opencl": 5.297362804412842e-06,
+  "served_artifact_sha256": "e93b579c4feadfc1b4fd450a97e2a6dd86d58e5ace962278656392ac3a0fd29c"
+}

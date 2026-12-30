@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "shared/brand.html" import brand %}
+{% from "shared/clay_illustration.html" import clay_illustration %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ asset_url('css/public.css') }}">
+<link rel="stylesheet" href="{{ asset_url('css/home-story.css') }}">
+<link rel="stylesheet" href="{{ asset_url('css/home-workshop.css') }}">
+<link rel="stylesheet" href="{{ asset_url('css/home-photos.css') }}">
+{% endblock %}
+{% block theme_styles %}<link rel="stylesheet" href="{{ asset_url('css/public-home.css') }}">{% endblock %}
+{% block body_class %}public-page home-page{% endblock %}
+{% block scripts %}
+<script src="{{ asset_url('js/vendor/gsap.min.js') }}" defer></script>
+<script src="{{ asset_url('js/vendor/ScrollTrigger.min.js') }}" defer></script>
+<script type="module" src="{{ asset_url('js/home.js') }}"></script>
+<script type="module" src="{{ asset_url('js/home-workshop.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<header class="home-header">
+  <nav class="landing-nav landing-container home-frame" aria-label="Điều hướng chính">
+    {{ brand() }}
+    <div class="home-nav-links"><a href="#giai-phap">Khám phá studio</a><a href="#khong-gian">Không gian của đội</a><a class="workshop-nav" href="#xuong-y-tuong"><i data-lucide="wand-sparkles" aria-hidden="true"></i>Xưởng ý tưởng</a></div>
+    <div class="actions">
+      <a class="btn o s" href="/auth/login">Đăng nhập</a>
+      <a class="btn s" href="/auth/register"><span class="nav-signup-long">Đăng ký doanh nghiệp</span><span class="nav-signup-short">Đăng ký</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  {% include "shared/home_story.html" %}
+  <div class="marquee-clip home-frame" aria-hidden="true">
+    <div class="mqe"><div>
+      {% for repeat in range(2) %}
+      {% for label in ['Tìm KOC', 'Hiểu KOC', 'Đề xuất có lý do', 'Đánh giá rủi ro', 'Đàm phán', 'Kiểm duyệt', 'Đo ROI', 'Học lại'] %}
+      <span>{{ label }}</span><span><i data-lucide="asterisk"></i></span>
+      {% endfor %}
+      {% endfor %}
+    </div></div>
+  </div>
+  <section class="ld-s landing-container campaign-solutions home-public-section home-frame" id="giai-phap" aria-labelledby="solution-title">
+    <div class="home-section-heading"><div><span class="home-kicker"><i data-lucide="sparkles" aria-hidden="true"></i>MỘT GÓC LÀM VIỆC ĐẦY CẢM HỨNG</span><h2 id="solution-title">Ý tưởng có chỗ bắt đầu.<br><em>Cả đội có nơi cùng tiến.</em></h2></div><p>Từ một trang giấy đến một chiến dịch.<br>Gom người, kế hoạch và những quyết định<br>về đúng một không gian.</p></div>
+    {% include "shared/home_clay_spread.html" %}
+    <div class="campaign-features home-feature-grid">
+      {% for scene, title, body, color in [
+        ('creators', 'Tìm và hiểu KOC', 'Hồ sơ thống nhất: kênh, khán giả, nội dung, hiệu quả.', 'a'),
+        ('campaigns', 'AI đề xuất có lý do', 'Mỗi điểm phù hợp đều kèm giải thích, không hộp đen.', 'c'),
+        ('datasets', 'Rủi ro có bằng chứng', 'Cảnh báo ghi rõ nguồn và thời điểm, không thể xoá.', 'e'),
+        ('teamwork', 'Sổ đàm phán và hợp đồng', 'Ghi lại từng lượt giá, quyền sử dụng nội dung, thời hạn.', 'd'),
+        ('content', 'Kiểm duyệt và tuân thủ', 'Rà nhãn tài trợ, từ khoá và các cam kết trước khi đăng.', 'f'),
+        ('reports', 'Học từ kết quả thật', 'So dự đoán với thực tế, bộ nhớ doanh nghiệp tích luỹ dần.', 'b')
+      ] %}
+      <article class="feature-card home-feature-{{ color }}">
+        <div class="feature-topline">{{ clay_illustration(scene, lazy=true) }}<span class="feature-index" aria-hidden="true">0{{ loop.index }}</span></div>
+        <h3>{{ title }}</h3>
+        <p>{{ body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="ld-s landing-container home-public-section home-team-section home-frame" id="khong-gian" aria-labelledby="roles-title">
+    <div class="home-section-heading"><div><span class="home-kicker"><i data-lucide="heart-handshake" aria-hidden="true"></i>MỖI NGƯỜI MỘT THẾ MẠNH</span><h2 id="roles-title">Bốn góc nhìn.<br><em>Cùng một hướng đi.</em></h2></div><p>Đúng công cụ cho từng trách nhiệm.<br>Để ai cũng có thể làm tốt phần của mình,<br>và cả đội cùng tạo nên điều hay.</p></div>
+    <div class="public-roles">
+      {% for icon, title, subtitle, body, color, tools in [
+        ('palette', 'Marketing', 'Người bật ý tưởng', 'Chọn người phù hợp, lên kế hoạch và đưa câu chuyện thành hình.', 'a', ['Khám phá KOC', 'Chiến dịch & nội dung']),
+        ('compass', 'Quản lý Marketing', 'Người giữ nhịp', 'Cùng đội ngũ chốt hướng đi, theo dõi tiến độ và hiệu quả.', 'f', ['Phê duyệt & ngân sách', 'Tiến độ & rủi ro']),
+        ('building-2', 'Quản trị doanh nghiệp', 'Người tiếp nguồn lực', 'Kết nối đội ngũ, thương hiệu và nguồn lực của doanh nghiệp.', 'c', ['Nhân sự & vai trò', 'Thương hiệu & hạn mức']),
+        ('shield-check', 'Admin hệ thống', 'Người giữ nền tảng', 'Chăm chút những kết nối bằng hồ sơ rõ ràng và dữ liệu có nguồn.', 'd', ['Xác minh doanh nghiệp', 'Dữ liệu KOC & AI'])
+      ] %}
+      <article class="role-card home-role-{{ color }}">
+        <div class="home-role-top"><span class="role-symbol tint-{{ color }}"><i data-lucide="{{ icon }}" aria-hidden="true"></i></span><span aria-hidden="true">0{{ loop.index }}</span></div>
+        <span class="home-role-subtitle">{{ subtitle }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ body }}</p>
+        <ul>{% for tool in tools %}<li><i data-lucide="check" aria-hidden="true"></i>{{ tool }}</li>{% endfor %}</ul>
+        <a class="btn o s" href="/auth/login">Vào không gian<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% include "shared/home_workshop.html" %}
+  <section class="ld-s landing-container home-public-section home-journey home-frame" aria-labelledby="journey-title">
+    <div class="home-section-heading"><div><span class="home-kicker"><i data-lucide="route" aria-hidden="true"></i>BẮT ĐẦU TỪ ĐÂY</span><h2 id="journey-title">Một khởi đầu rõ ràng.<br><em>Một hành trình của riêng bạn.</em></h2></div><a class="btn o" href="/auth/register">Tạo không gian mới<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <ol class="home-journey-steps">
+      {% for icon, title, description in [
+        ('building-2', 'Chào doanh nghiệp mới', 'Đăng ký thông tin để tạo không gian của doanh nghiệp.'),
+        ('files', 'Để kết nối có cơ sở', 'Nộp giấy tờ xác minh và theo dõi tình trạng hồ sơ.'),
+        ('badge-check', 'Sẵn sàng bước tiếp', 'Nhận kết quả xét duyệt và kích hoạt tài khoản.'),
+        ('users-round', 'Cùng đội ngũ bắt đầu', 'Mời đồng đội, sắp xếp vai trò và tạo chiến dịch đầu tiên.')
+      ] %}
+      <li><div><span class="home-step-icon"><i data-lucide="{{ icon }}" aria-hidden="true"></i></span><span class="journey-index">0{{ loop.index }}</span></div><h3>{{ title }}</h3><p>{{ description }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="home-entry landing-container home-frame" aria-labelledby="entry-title">
+    <div class="home-entry-intro"><span class="home-kicker"><i data-lucide="door-open" aria-hidden="true"></i>ĐẾN LƯỢT BẠN</span><h2 id="entry-title">Ý tưởng tiếp theo,<br><em>bắt đầu cùng nhau.</em></h2><p>Chọn lối vào của bạn.<br>Studio đã sẵn sàng cho câu chuyện mới.</p></div>
+    {% for icon, title, description, action, href in [
+      ('building-2', 'Doanh nghiệp mới', 'Tạo không gian riêng cho thương hiệu và đội ngũ.', 'Đăng ký doanh nghiệp', '/auth/register'),
+      ('door-open', 'Hẹn gặp lại bạn', 'Tiếp tục chiến dịch và những kết nối đang chờ.', 'Đăng nhập', '/auth/login'),
+      ('mail-open', 'Bạn có một lời mời', 'Tham gia không gian của doanh nghiệp đã mời bạn.', 'Kích hoạt tài khoản', '/auth/activate')
+    ] %}
+    <a class="home-entry-card" href="{{ href }}"><span class="home-entry-icon"><i data-lucide="{{ icon }}" aria-hidden="true"></i></span><h3>{{ title }}</h3><p>{{ description }}</p><b>{{ action }}<i data-lucide="arrow-up-right" aria-hidden="true"></i></b></a>
+    {% endfor %}
+  </section>
+</main>
+<footer class="landing-container landing-footer home-frame">
+  {{ brand() }}
+  <span>AI phân tích. Bạn quyết định.</span>
+  <span class="home-photo-credit">Ảnh cảm hứng: <a href="https://www.pexels.com/photo/young-black-woman-looking-at-camera-5325630/" target="_blank" rel="noopener noreferrer">Anna Shvets</a>, <a href="https://www.pexels.com/photo/woman-using-smartphone-for-recording-13929766/" target="_blank" rel="noopener noreferrer">Mizuno K</a>, <a href="https://www.pexels.com/photo/a-woman-putting-a-sticky-note-on-a-moodboard-3831861/" target="_blank" rel="noopener noreferrer">cottonbro studio</a> / Pexels.</span>
+  <a href="/auth/activate">Kích hoạt tài khoản được mời<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+</footer>
+{% include "shared/home_surprise.html" %}
+{% endblock %}

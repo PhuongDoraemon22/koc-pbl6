@@ -1,0 +1,49 @@
+{
+  "created": "2026-11-05",
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "key": "datasets",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: a rounded open lavender archive box holding three thick cream caption cards with abstract embossed lines and peach index tabs. A small sage cylindrical database stack sits beside the box, and a lavender magnifying glass leans against it. One tiny butter-yellow four-point sparkle. Convey organized, carefully reviewed data; no robot, no approval checkmarks.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-491bf8c1-825f-40b6-85d2-b61f7046128f.png",
+      "png": "datasets-v1.png",
+      "webp": "datasets-v1.webp"
+    },
+    {
+      "key": "creators",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: a sculpted lavender magnifying glass in front of three overlapping rounded cream creator portrait cards, each with a tiny simplified clay head-and-shoulders bust (diverse fictional young adults, brown or dark hair, lavender and sage clothing). A small peach heart and sage leaf accent. Friendly creator discovery, three cards only, no literal detailed profiles or interface.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-cd49cc7a-9b9f-486e-8576-e9e174b9719b.png",
+      "png": "creators-v1.png",
+      "webp": "creators-v1.webp"
+    },
+    {
+      "key": "campaigns",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: a small lavender megaphone with a warm cream flared mouth, resting beside a plump sage target with three softly rounded concentric rings and a peach arrow landing in its center. A tiny butter-yellow four-point sparkle floats overhead. A cohesive friendly campaign planning still life with no charts and no written labels.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-227dd90d-9f97-40db-ad93-ad3c65ff44fc.png",
+      "png": "campaigns-v1.png",
+      "webp": "campaigns-v1.webp"
+    },
+    {
+      "key": "reports",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: three chunky rounded pastel ceramic bars rising on a small cream rounded plinth, lavender, sage and peach; a lavender donut ring leans against the bars, with a small cream magnifying glass nearby. A small butter-yellow four-point sparkle. An abstract decorative analytics still life, no axes, no grid, no numbers, no asserted real results.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-31829b4b-0bf7-482e-8d7b-ffd51b4e1e10.png",
+      "png": "reports-v1.png",
+      "webp": "reports-v1.webp"
+    },
+    {
+      "key": "content",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: a rounded lavender compact camera with a cream lens and sage lens ring, paired with a small peach clapperboard featuring cream diagonal clay stripes and a tiny lavender play triangle tile. One butter-yellow four-point sparkle. A cozy content production still life, no writing and no product logos.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-97588d30-886b-4c9c-a4c7-89b17c3e06d4.png",
+      "png": "content-v1.png",
+      "webp": "content-v1.webp"
+    },
+    {
+      "key": "teamwork",
+      "prompt": "Use case: stylized-concept. Asset type: decorative 3D illustration for an existing Vietnamese KOC creator workspace. A premium tactile matte clay and ceramic toy render, plump sculpted rounded forms, delicate material texture, warm upper-left softbox light and soft contact shadows. Palette: muted lavender, sage green, warm cream, soft peach, a tiny butter-yellow accent. Three-quarter slightly elevated camera. One compact cohesive object grouping centered in a square composition, all objects fully visible, generous clear padding on all sides. Genuinely transparent background with clean alpha edges; no solid backdrop, no gradient backdrop, no glow halo, no rectangular floor. No text, numbers, letters, logos, watermarks, interface screens or mockup panels. Decorative fictional objects only. Subject: three small plump abstract head-and-shoulder clay figurines arranged around a rounded cream collaborative desk, one lavender, one sage green, one peach; on the desk an open lavender notebook and a small butter-yellow lightbulb. Friendly abstract teamwork scene, figurines have simple understated faces and no detailed human identity. Keep the whole grouping compact and clearly legible at small sizes.",
+      "source": "C:\\Users\\bichu\\.codex\\generated_images\\01a1ac4d-b393-74b0-a19c-78755e621a50\\exec-6a6d1e22-12ba-4892-b270-eb19daea4688.png",
+      "png": "teamwork-v1.png",
+      "webp": "teamwork-v1.webp"
+    }
+  ]
+}

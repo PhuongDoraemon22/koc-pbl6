@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block styles %}<link rel="stylesheet" href="{{ asset_url('css/public.css') }}">{% endblock %}
+{% block body_class %}public-page auth-page access-page{% endblock %}
+{% block content %}<main id="main" class="pick"><div class="auth-container login-container"><h1 class="compact-title">Tài khoản</h1><div class="card"><p>{{ message }}</p><a class="btn" href="/auth/login">Về đăng nhập</a></div></div></main>{% endblock %}

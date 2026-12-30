@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-25T11:59:59.867Z",
+  "sources": {
+    "v6_dataset": "test-results/colab-gpu-19-v6/approved-category-19.jsonl",
+    "review_queue": "data/reports/ai-expanded-caption-review-queue.json",
+    "public_snapshots": "data/raw/tiktok-public-videos/*.json"
+  },
+  "v6_dataset": {
+    "sample_count": 526,
+    "labels": [
+      "Chăm sóc cá nhân",
+      "Dành cho bé",
+      "Đồ chơi",
+      "Giày dép",
+      "May mặc",
+      "Mỹ phẩm",
+      "Nhà bếp",
+      "Nhà cửa",
+      "Phụ kiện",
+      "Phương tiện cơ giới",
+      "Quần áo nam",
+      "Quần áo trẻ em",
+      "Sức khỏe",
+      "Tạp hóa",
+      "Thể thao",
+      "Thiết bị điện tử",
+      "Thiết bị gia dụng",
+      "Thời trang nữ",
+      "Túi"
+    ],
+    "split_counts": {
+      "test": 28,
+      "train": 466,
+      "validation": 32
+    },
+    "per_label": {
+      "Chăm sóc cá nhân": {
+        "train": 18,
+        "validation": 1,
+        "test": 2
+      },
+      "Dành cho bé": {
+        "train": 19,
+        "validation": 1,
+        "test": 2
+      },
+      "Đồ chơi": {
+        "train": 39,
+        "validation": 2,
+        "test": 1
+      },
+      "Giày dép": {
+        "train": 24,
+        "validation": 2,
+        "test": 2
+      },
+      "May mặc": {
+        "train": 17,
+        "validation": 1,
+        "test": 2
+      },
+      "Mỹ phẩm": {
+        "train": 16,
+        "validation": 2,
+        "test": 1
+      },
+      "Nhà bếp": {
+        "train": 24,
+        "validation": 2,
+        "test": 1
+      },
+      "Nhà cửa": {
+        "train": 21,
+        "validation": 2,
+        "test": 1
+      },
+      "Phụ kiện": {
+        "train": 22,
+        "validation": 2,
+        "test": 2
+      },
+      "Phương tiện cơ giới": {
+        "train": 14,
+        "validation": 2,
+        "test": 1
+      },
+      "Quần áo nam": {
+        "train": 31,
+        "validation": 2,
+        "test": 2
+      },
+      "Quần áo trẻ em": {
+        "train": 33,
+        "validation": 1,
+        "test": 1
+      },
+      "Sức khỏe": {
+        "train": 19,
+        "validation": 2,
+        "test": 1
+      },
+      "Tạp hóa": {
+        "train": 49,
+        "validation": 2,
+        "test": 1
+      },
+      "Thể thao": {
+        "train": 14,
+        "validation": 1,
+        "test": 1
+      },
+      "Thiết bị điện tử": {
+        "train": 16,
+        "validation": 2,
+        "test": 2
+      },
+      "Thiết bị gia dụng": {
+        "train": 50,
+        "validation": 2,
+        "test": 1
+      },
+      "Thời trang nữ": {
+        "train": 23,
+        "validation": 2,
+        "test": 2
+      },
+      "Túi": {
+        "train": 17,
+        "validation": 1,
+        "test": 2
+      }
+    }
+  },
+  "public_snapshot_collection": {
+    "file_count": 630,
+    "unique_video_ids": 591,
+    "records_marked_public_html": 630,
+    "records_marked_paid_provider": 0
+  },
+  "discovery_leads": {
+    "files": [
+      "data/reports/ai-free-expansion-v16-20261225.json",
+      "data/reports/ai-free-expansion-v16-extra-20261225.json"
+    ],
+    "rows": 39,
+    "status_counts": {
+      "pending_review": 31,
+      "source_validation_failed": 6,
+      "unavailable": 2
+    },
+    "pending_review_count": 31,
+    "pending_review_category_hints": {
+      "Chăm sóc cá nhân": 3,
+      "Giày dép": 2,
+      "May mặc": 5,
+      "Mỹ phẩm": 4,
+      "Phương tiện cơ giới": 1,
+      "Quần áo nam": 2,
+      "Sức khỏe": 2,
+      "Thể thao": 3,
+      "Thiết bị điện tử": 8,
+      "Thời trang nữ": 1
+    },
+    "paid_provider_rows": 0,
+    "training_label_approvals": 0
+  },
+  "expansion_review_queue": {
+    "rows": 145,
+    "vietnamese_rows": 137,
+    "non_vietnamese_rows": 8,
+    "unique_video_ids": 143,
+    "duplicate_video_id_groups": 2,
+    "conflicting_suggested_label_duplicate_groups": 2,
+    "unique_vietnamese_video_ids": 135,
+    "video_ids_already_in_v6": 95,
+    "new_vietnamese_video_ids_not_in_v6": 39,
+    "suggested_labels_approved_for_training": 0,
+    "new_candidate_counts_by_suggested_category": {
+      "Chăm sóc cá nhân": 2,
+      "Dành cho bé": 5,
+      "Giày dép": 2,
+      "May mặc": 1,
+      "Mỹ phẩm": 3,
+      "Nhà bếp": 3,
+      "Nhà cửa": 3,
+      "Phụ kiện": 4,
+      "Phương tiện cơ giới": 2,
+      "Quần áo nam": 5,
+      "Sức khỏe": 3,
+      "Tạp hóa": 2,
+      "Thiết bị gia dụng": 2,
+      "Thời trang nữ": 2
+    },
+    "paid_provider_rows": 0
+  },
+  "interpretation": [
+    "Suggested categories are discovery hints; this audit does not approve any labels.",
+    "Only candidates explicitly reviewed and approved through the project workflow may enter a training snapshot.",
+    "The candidate count excludes exact video-id overlap with the V6 dataset, removes duplicate video ids, and excludes duplicate groups whose category hints conflict.",
+    "This audit reports counts only and does not copy captions, handles, or profile data into the report."
+  ]
+}

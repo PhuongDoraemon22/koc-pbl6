@@ -1,0 +1,4 @@
+# Keep published report checksums stable on Windows and Unix checkouts.
+docs/reports/ai/*.json text eol=lf
+docs/reports/ai/*.csv text eol=lf
+docs/reports/ai/*.svg text eol=lf

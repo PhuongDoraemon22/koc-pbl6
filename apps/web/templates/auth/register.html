@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% from "shared/brand.html" import brand %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ asset_url('css/public.css') }}">
+{% endblock %}
+{% block body_class %}public-page auth-page signup-page auth-studio-page{% endblock %}
+{% block theme_styles %}<link rel="stylesheet" href="{{ asset_url('css/auth-studio.css') }}">{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ asset_url('js/register.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="auth-scene">
+<nav class="auth-nav" aria-label="Điều hướng tài khoản">
+  {{ brand() }}
+  <a class="auth-home-link" href="/"><i data-lucide="arrow-left" aria-hidden="true"></i>Về trang chủ</a>
+</nav>
+<main class="auth-studio auth-studio--register" id="main">
+{% set auth_mode = 'register' %}{% include "shared/auth_showcase.html" %}
+<div class="auth-container register-container">
+  <div class="auth-register-heading"><span class="auth-form-symbol" aria-hidden="true"><i data-lucide="building-2"></i></span><a class="auth-signin-link" href="/auth/login">Đã có tài khoản? <b>Đăng nhập <i data-lucide="arrow-up-right" aria-hidden="true"></i></b></a></div>
+  <h1>Đăng ký doanh nghiệp</h1>
+  <p>Bắt đầu hành trình của cả đội. Hồ sơ được xét duyệt trước khi cấp tài khoản.</p>
+  <section class="signup-content card" aria-labelledby="step-title">
+    <div class="signup-form-heading">
+      <h2 id="step-title" tabindex="-1">Thông tin doanh nghiệp</h2>
+      <span id="step-count">Bước 01 / 04</span>
+      <p id="step-description" class="sr-only">Thông tin pháp lý dùng để đối chiếu hồ sơ đăng ký.</p>
+    </div>
+    <form id="register-form" class="signup-form" novalidate enctype="multipart/form-data">
+      <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+      <fieldset data-step="0">
+        <legend class="sr-only">Thông tin doanh nghiệp</legend>
+        <div class="form-grid">
+          <div class="field span-two">
+            <label for="company_name">Tên pháp lý doanh nghiệp<span class="required-mark">*</span></label>
+            <input class="inp" id="company_name" name="company_name" placeholder="Tên pháp lý doanh nghiệp"
+                   minlength="3" maxlength="200" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="tax_code">Mã số thuế<span class="required-mark">*</span></label>
+            <input class="inp" id="tax_code" name="tax_code" placeholder="10 hoặc 13 số"
+                   pattern="[0-9]{10}(-?[0-9]{3})?" maxlength="14" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="industry">Ngành hàng<span class="required-mark">*</span></label>
+            <select class="sel" id="industry" name="industry">
+              <option>Mỹ phẩm</option>
+              <option>Thời trang</option>
+              <option>Đồ ăn</option>
+              <option>Công nghệ</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="field span-two">
+            <label for="address">Địa chỉ trụ sở<span class="required-mark">*</span></label>
+            <input class="inp" id="address" name="address" placeholder="Địa chỉ trụ sở"
+                   minlength="10" maxlength="500" autocomplete="street-address" required>
+          </div>
+          <div class="field">
+            <label for="phone">Số điện thoại<span class="required-mark">*</span></label>
+            <input class="inp" id="phone" name="phone" type="tel" placeholder="VD: 0901234567"
+                   pattern="0[0-9]{9}" maxlength="10" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="website">Website<span class="optional-mark">Tuỳ chọn</span></label>
+            <input class="inp" id="website" name="website" placeholder="congty.vn"
+                   maxlength="200" autocomplete="url">
+          </div>
+          <div class="field span-two">
+            <label for="company_email">Email doanh nghiệp<span class="required-mark">*</span></label>
+            <div class="input-with-icon">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <input class="inp" id="company_email" name="company_email" type="email"
+                     placeholder="lienhe@congty.vn" autocomplete="email" maxlength="254"
+                     aria-describedby="company-email-hint" required>
+            </div>
+            <small class="field-hint" id="company-email-hint">Email theo tên miền của doanh nghiệp.</small>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-step="1" hidden>
+        <legend class="sr-only">Người đại diện</legend>
+        <div class="form-grid">
+          <div class="field span-two">
+            <label for="full_name">Họ tên người đại diện<span class="required-mark">*</span></label>
+            <input class="inp" id="full_name" name="full_name" placeholder="Họ và tên đầy đủ"
+                   minlength="3" maxlength="150" autocomplete="name" required>
+          </div>
+          <div class="field span-two">
+            <label for="representative_position">Chức danh<span class="required-mark">*</span></label>
+            <select class="sel" id="representative_position" name="representative_position">
+              <option value="Người đại diện theo pháp luật">Đại diện theo pháp luật</option>
+              <option>Người được uỷ quyền</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="identity_number">Số CCCD<span class="required-mark">*</span></label>
+            <input class="inp" id="identity_number" name="identity_number" placeholder="12 số trên CCCD"
+                   pattern="[0-9]{12}" maxlength="12" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="email">Email đăng nhập<span class="required-mark">*</span></label>
+            <input class="inp" id="email" name="email" type="email" placeholder="ten@congty.vn"
+                   maxlength="254" autocomplete="username" aria-describedby="admin-email-hint" required>
+            <small class="field-hint" id="admin-email-hint">Cùng tên miền với email doanh nghiệp.</small>
+          </div>
+          <div class="field">
+            <label for="password">Mật khẩu<span class="required-mark">*</span></label>
+            <div class="password-field">
+              <input class="inp" id="password" name="password" type="password" placeholder="Tạo mật khẩu"
+                     minlength="8" maxlength="128" autocomplete="new-password"
+                     aria-describedby="password-strength" required>
+              <button class="icon-btn password-toggle" type="button" data-password="password"
+                      title="Hiện mật khẩu" aria-label="Hiện mật khẩu" aria-pressed="false">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirm_password">Nhập lại mật khẩu<span class="required-mark">*</span></label>
+            <div class="password-field">
+              <input class="inp" id="confirm_password" name="confirm_password" type="password"
+                     placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+              <button class="icon-btn password-toggle" type="button" data-password="confirm_password"
+                      title="Hiện mật khẩu" aria-label="Hiện mật khẩu" aria-pressed="false">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="password-feedback span-two">
+            <div class="password-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <small id="password-strength" role="status">Tối thiểu 8 ký tự, chữ hoa, chữ thường, số, ký tự đặc biệt</small>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-step="2" hidden>
+        <legend class="sr-only">Giấy tờ xác minh</legend>
+        <div class="document-notice">
+          <i data-lucide="file-check-2" aria-hidden="true"></i>
+          <p>Giấy tờ được Admin hệ thống đối chiếu thủ công và chỉ dùng cho mục đích xác minh.</p>
+        </div>
+        <div class="document-list">
+          {% for key, label, required in [
+            ('dkkd', 'Giấy đăng ký kinh doanh', true),
+            ('cccd', 'CCCD/Hộ chiếu người đại diện', true),
+            ('uq', 'Giấy uỷ quyền', false),
+            ('tm', 'Giấy chứng nhận nhãn hiệu', false)
+          ] %}
+          <div class="upload-row document-upload" id="upload-{{ key }}" data-upload-zone="{{ key }}"
+               {% if key == 'uq' %}hidden{% endif %}>
+            <span class="document-icon"><i data-lucide="file-up" aria-hidden="true"></i></span>
+            <div class="document-details">
+              <b>{{ label }}</b>
+              <small class="document-requirement">{{ 'Tuỳ chọn' if key == 'tm' else 'Bắt buộc' }}</small>
+              <small data-file-label="{{ key }}">PDF, JPG, PNG · Tối đa 5 MB</small>
+            </div>
+            <div class="document-actions">
+              <label class="btn o s upload-button">
+                <span data-file-action="{{ key }}">Chọn tệp</span>
+                <input type="file" name="{{ key }}" accept=".pdf,.jpg,.jpeg,.png"
+                       {% if required %}required{% endif %} class="sr-only">
+              </label>
+              <button type="button" class="icon-btn" data-remove-file="{{ key }}"
+                      title="Xoá tệp" aria-label="Xoá {{ label }}" hidden>
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset data-step="3" hidden>
+        <legend class="sr-only">Xác minh và cam kết</legend>
+        <div class="verification-address">
+          <span><i data-lucide="mail-check" aria-hidden="true"></i></span>
+          <div><small>Email xác minh</small><b id="verification-email"></b></div>
+        </div>
+        <label class="verification-code-label" for="verification-token">Mã xác minh email</label>
+        <div class="verification-input">
+          <input class="inp" id="verification-token" placeholder="Nhập mã xác minh" inputmode="numeric"
+                 autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" aria-label="Mã xác minh email">
+          <button class="btn o" type="button" id="send-code">Gửi mã</button>
+        </div>
+        <p id="verification-status" role="status" class="inline-status"></p>
+        <div class="consent-list">
+          <label class="checkbox-row">
+            <input type="checkbox" name="agree_truth" required>
+            <span>Thông tin khai báo là chính xác và tôi có thẩm quyền đại diện doanh nghiệp.</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="agree_terms" required>
+            <span>Tôi đồng ý <button class="text-link" type="button" data-open-policy>Điều khoản sử dụng và Chính sách dữ liệu</button> của KOC.AI.</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="agree_verification" required>
+            <span>Tôi đồng ý để KOC.AI đối chiếu giấy tờ với cơ quan có thẩm quyền.</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="wizard-actions">
+        <button class="btn o" type="button" id="previous-step">
+          <i data-lucide="arrow-left" aria-hidden="true"></i><span>Đăng nhập</span>
+        </button>
+        <button class="btn" type="submit" id="next-step">
+          <span>Tiếp tục</span><i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </form>
+    <p class="signup-signin-note">
+      Đã có tài khoản?
+      <a href="/auth/login">Đăng nhập<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </p>
+  </section>
+</div>
+</main>
+</div>
+<dialog id="policy-dialog" class="card">
+  <div class="dialog-title">
+    <h2>Điều khoản & dữ liệu</h2>
+    <button type="button" class="icon-btn" data-close-dialog title="Đóng" aria-label="Đóng">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+  <p>Người đăng ký chịu trách nhiệm về tính chính xác của thông tin và thẩm quyền đại diện doanh nghiệp.</p>
+  <p>Thông tin tài khoản dùng để đăng nhập và phân quyền. Hồ sơ pháp lý được lưu trong kho riêng và cung cấp cho Admin hệ thống để xét duyệt.</p>
+  <p>Việc đăng ký được ghi nhận sau khi xác minh email. Quyền sử dụng không gian doanh nghiệp được cấp sau khi hồ sơ được phê duyệt.</p>
+  <button class="btn" type="button" data-close-dialog>Đã hiểu</button>
+</dialog>
+{% endblock %}

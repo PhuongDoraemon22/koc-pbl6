@@ -1,0 +1,292 @@
+.ai-data {
+  max-width: 1200px;
+  margin: auto;
+  min-width: 0;
+}
+.ai-data .studio-page-heading p {
+  color: var(--mu);
+}
+.ai-tabs,
+.ai-splits,
+.ai-label-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.ai-metrics .card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+.ai-metrics strong {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 32px;
+}
+.ai-section,
+.ai-quality {
+  margin: 24px 0;
+  padding: 24px;
+}
+.ai-section h2 {
+  margin: 0 0 14px;
+}
+.ai-section p,
+.ai-quality p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-data form > label,
+.ai-data form details > label {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.ai-data .inp {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ai-data textarea {
+  resize: vertical;
+}
+.ai-data .card label.ai-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+.ai-check input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.ai-filters,
+.ai-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+.ai-form-grid {
+  grid-template-columns: 2fr 1fr;
+}
+.ai-filters {
+  grid-template-columns:
+    minmax(0, 2fr) minmax(100px, 1fr) minmax(120px, 1fr)
+    auto;
+}
+.ai-filters label,
+.ai-form-grid label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+.ai-data .card label.ai-koc {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ln);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ai-koc > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.ai-koc small {
+  display: block;
+  color: var(--mu);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.ai-pagination,
+.ai-detail-heading,
+.ai-datasets article {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-pagination {
+  margin-top: 20px;
+  font-size: 12px;
+}
+.ai-pagination > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-datasets article {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ln);
+}
+.ai-datasets h3 {
+  margin: 0;
+}
+.ai-datasets small,
+.ai-group,
+.ai-suggestion {
+  color: var(--mu);
+}
+.ai-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 295px;
+  align-items: start;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--ln);
+}
+.ai-sample-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  min-width: 0;
+}
+.ai-data .card .ai-sample-controls > label {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+}
+.ai-data .card .ai-sample-controls > .ai-check {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+  white-space: nowrap;
+}
+.ai-sample-controls .inp {
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
+}
+.ai-sample-controls .ai-check input {
+  margin: 0;
+}
+.ai-sample-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+}
+.ai-caption,
+.ai-sample summary {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-sample a {
+  font-size: 12px;
+  text-decoration: underline;
+}
+.ai-data summary {
+  cursor: pointer;
+}
+.ai-digest {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+  font-size: 11px !important;
+}
+.ai-requirements {
+  list-style: none;
+  padding: 0;
+}
+.ai-requirements li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.ai-requirements svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.ai-quality dl > div {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.ai-revoke {
+  margin-top: 24px;
+}
+:root[data-theme='dark'] .ai-label-counts .chip {
+  background: #c9c3f2;
+  color: #2b2a4c;
+}
+:root[data-theme='dark'] .ai-data {
+  --a: #c9c3f2;
+  --b: #ffc9a8;
+  --c: #b5d8c5;
+  --d: #ffe7a3;
+  --e: #f4b6c8;
+  --f: #b7d9f2;
+}
+#sidebar [data-view='ai-data'].on {
+  color: #594574;
+}
+@media (max-width: 800px) {
+  .ai-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-sample {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-sample-controls {
+    width: min(100%, 340px);
+    justify-self: end;
+  }
+}
+@media (max-width: 540px) {
+  .ai-section,
+  .ai-quality {
+    padding: 18px;
+  }
+  .ai-metrics {
+    gap: 12px;
+  }
+  .ai-metrics .card {
+    padding: 16px;
+  }
+  .ai-metrics strong {
+    font-size: 28px;
+  }
+  .ai-filters,
+  .ai-form-grid,
+  .ai-sample {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-sample-controls {
+    width: 100%;
+    gap: 14px;
+  }
+  .ai-koc {
+    flex-wrap: wrap;
+  }
+  .ai-koc > span:last-child {
+    flex-basis: 100%;
+    padding-left: 28px;
+  }
+  .ai-tabs .btn {
+    flex: 1;
+  }
+}

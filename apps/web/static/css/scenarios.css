@@ -1,0 +1,364 @@
+.scenario-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 30px;
+}
+.scenario-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  min-height: 172px;
+  padding: 18px;
+  color: var(--ink);
+}
+.scenario-option.is-active {
+  background: var(--c);
+}
+.scenario-option-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.scenario-option-top > b {
+  font-size: 13px;
+}
+.scenario-option strong {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.scenario-option > span:not(.scenario-option-top),
+.scenario-option > small {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.scenario-editor-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.scenario-editor-layout > section {
+  min-width: 0;
+}
+.scenario-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.scenario-editor-heading > span {
+  font-size: 11px;
+}
+#scenario-editor fieldset {
+  min-width: 0;
+}
+#scenario-editor label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#scenario-editor label > .inp {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.scenario-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+#scenario-editor .scenario-control label {
+  margin: 0;
+}
+.scenario-control output {
+  text-align: right;
+  font-weight: 700;
+  font-size: 13px;
+}
+.scenario-control input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--ac);
+  margin: 8px 0;
+}
+.scenario-control > input[type='number'] {
+  grid-column: 2;
+  width: 100%;
+}
+.scenario-tier-controls {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.scenario-tier-controls > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px 66px 34px;
+  gap: 10px;
+  align-items: center;
+}
+#scenario-editor .scenario-tier-controls label {
+  margin: 0;
+}
+.scenario-tier-controls label small {
+  display: block;
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--mu);
+  margin-top: 3px;
+}
+.scenario-tier-controls .studio-icon {
+  width: 34px;
+  height: 34px;
+}
+.scenario-tier-controls input[type='number'] {
+  text-align: center;
+  width: 66px;
+  padding: 7px 4px;
+  appearance: textfield;
+}
+.scenario-tier-controls input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.scenario-formats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 20px 0;
+}
+.scenario-formats legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#scenario-editor .scenario-formats label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+.scenario-formats input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.scenario-formats label span {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  background: var(--pn);
+}
+.scenario-formats input:checked + span {
+  background: var(--d);
+  box-shadow: var(--clay-shadow-sm);
+}
+.scenario-formats input:focus-visible + span {
+  outline: 3px solid var(--ac);
+  outline-offset: 3px;
+}
+.scenario-cost-heading {
+  font-size: 18px;
+  margin: 22px 0 16px;
+}
+.scenario-cost-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+.scenario-save-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+.scenario-availability {
+  border-left: 4px solid var(--c);
+  padding: 14px;
+  border-bottom: 1px solid var(--mu);
+  margin-bottom: 14px;
+}
+.scenario-availability[data-state='missing'] {
+  border-left-color: var(--e);
+}
+.scenario-availability > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.scenario-availability strong {
+  margin-left: auto;
+  font-size: 12px;
+}
+.scenario-availability small {
+  display: block;
+  font-size: 11px;
+  margin-top: 7px;
+  color: var(--mu);
+}
+.scenario-availability p {
+  font-size: 12px;
+}
+#scenario-costs {
+  margin-top: 34px;
+}
+.scenario-budget-bar {
+  display: flex;
+  height: 22px;
+  border: 1px solid var(--ln);
+  background: var(--d);
+  margin: 18px 0 8px;
+}
+.scenario-budget-bar span {
+  display: block;
+  background: var(--a);
+  height: 100%;
+}
+.scenario-budget-bar span + span {
+  background: var(--e);
+}
+#scenario-costs > small {
+  font-size: 11px;
+}
+.scenario-section {
+  margin-top: 34px;
+  min-width: 0;
+}
+.scenario-section > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.scenario-forecast {
+  display: grid;
+  gap: 7px;
+  max-width: 780px;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--ln) 48%, transparent);
+  border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--d) 58%, white), var(--pn));
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--b) 7%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 68%, transparent);
+}
+.scenario-forecast span {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mu);
+}
+.scenario-forecast .scenario-data-coverage {
+  padding-top: 7px;
+  border-top: 1px solid color-mix(in srgb, var(--ln) 38%, transparent);
+  font-weight: 600;
+}
+.scenario-forecast b {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.scenario-forecast-metrics {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+.scenario-forecast-metrics > span {
+  min-width: 150px;
+  display: grid;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--ln) 48%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, white 40%, transparent);
+}
+.scenario-forecast-metrics small {
+  color: var(--mu);
+  font-size: 11px;
+}
+.scenario-momentum {
+  display: grid;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ln) 48%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--pn) 74%, transparent);
+}
+.scenario-momentum ol { display: grid; gap: 7px; margin: 0; padding-left: 20px; }
+.scenario-momentum li { display: grid; grid-template-columns: minmax(100px,.7fr) minmax(0,1.3fr); gap: 3px 12px; align-items: baseline; }
+.scenario-momentum li span,.scenario-momentum li small,.scenario-momentum > small { color: var(--mu); }
+.scenario-momentum li small { grid-column: 2; }
+.scenario-lowest {
+  display: inline-block;
+  background: var(--c);
+  padding: 4px 8px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.scenario-selection {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--ln);
+  margin-top: 22px;
+  padding: 18px 0;
+}
+.scenario-selection > span {
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .scenario-editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scenario-options {
+    gap: 12px;
+  }
+  .scenario-option {
+    padding: 14px;
+  }
+  .scenario-option strong {
+    font-size: 19px;
+  }
+}
+@media (max-width: 600px) {
+  .scenario-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scenario-option {
+    min-height: 144px;
+  }
+  .scenario-tier-controls > div {
+    grid-template-columns: minmax(0, 1fr) 30px 56px 30px;
+    gap: 7px;
+  }
+  .scenario-tier-controls .studio-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .scenario-tier-controls input[type='number'] {
+    width: 56px;
+  }
+  .scenario-cost-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scenario-forecast { padding: 13px 14px; }
+  .scenario-momentum li { grid-template-columns: minmax(0,1fr); }
+  .scenario-momentum li small { grid-column: 1; }
+  .scenario-selection .btn {
+    width: 100%;
+  }
+}

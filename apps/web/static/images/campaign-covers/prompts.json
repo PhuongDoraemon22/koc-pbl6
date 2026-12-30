@@ -1,0 +1,26 @@
+{
+  "created": "2026-10-28",
+  "tool": "Built-in image_gen.imagegen",
+  "assets": [
+    {
+      "key": "garden",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed campaign cover artwork for a Vietnamese creative marketing studio. Create a lush, dreamlike botanical garden as an exquisite editorial art print: oversized mint and sage leaves, pale peach and coral flowers, tiny lilac blossoms, warm cream light between foliage, tactile painterly gouache and fine print grain, rich layered depth, sophisticated composition with an inviting sunlit path near the lower center. Palette grounded in soft mint #b5d8c5, lavender #c9c3f2, peach #ffc9a8, butter #ffe7a3 and deep plum #2b2a4c. Make the upper third quieter and darker sage to support a separate HTML title overlay. Straight-on flat artwork, edge-to-edge square composition, polished art-direction, genuinely beautiful collected-art quality, no mockup, no books, no shelves, no frame, no typography, no letters, no numerals, no logo, no watermark. This is decorative cover art, not a real campaign product or creator portrait.",
+      "file": "garden-v1.jpg"
+    },
+    {
+      "key": "atelier",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed cover artwork for a creative marketing studio. A sculptural still-life made from folded lavender paper, mint architectural arches, cream steps and one warm peach sphere, sophisticated studio photography mixed with tactile paper sculpture. Thoughtful diagonals, delicate cast shadows, matte paper fibers, gently directional daylight, a playful but refined art-gallery feeling. Palette lavender #c9c3f2, mint #b5d8c5, soft peach #ffc9a8, butter cream #ffe7a3, subtle deep plum shadows #2b2a4c. The upper third has spacious lavender negative space suitable for a separate dark HTML title overlay, with the sculpture concentrated in the lower two thirds. Straight-on artwork, square crop, edge to edge. No metallic chrome, no neon, no website mockup, no books, no shelves, no typography, no letters, no numerals, no logos, no watermark.",
+      "file": "atelier-v1.jpg"
+    },
+    {
+      "key": "ribbon",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial campaign cover artwork. A single graceful sculptural ribbon of lilac, blush, cream and warm peach woven through soft translucent glass curves, flowing like an unfolding idea, over a deep matte plum background #2b2a4c. A highly art-directed still life, sophisticated tactile materials, soft cinematic illumination, subtle photographic grain, rich but gentle color. The ribbon sweeps across the lower two thirds, leaving the top third as quiet plum negative space for a separate light HTML title. Compose as a collectible contemporary art print with beautiful depth, not a UI. Preserve soft lavender/mint/peach creative-studio sensibility; avoid aggressive neon and chrome. Flat square full-bleed image with no book/mockup/shelf, no text, no letters, no numerals, no logos or watermarks.",
+      "file": "ribbon-v1.jpg"
+    },
+    {
+      "key": "stilllife",
+      "prompt": "Use case: ads-marketing. Asset type: original square full-bleed editorial cover image. Beautiful close-up still life of a translucent peach-pink glass vase holding two sculptural cream flowers and a lilac stem, rippled sunlight refracting onto a pale mint surface, soft lavender wall, an elegant coral paper sheet and curved cream ceramic form at the base. Understated premium creative-studio art direction, lifelike glass and petals, delicate natural imperfections, light film grain, extraordinary soft daylight and gentle shadows. Palette soft lavender #c9c3f2, peach #ffc9a8, mint #b5d8c5, butter #ffe7a3, ink plum accents #2b2a4c. Keep the top quarter airy and visually quiet so an HTML title can be placed on it. Square full-bleed crop, no typography, no letters, no numerals, no logo or watermark, no actual labeled product, no book, shelf, border or website mockup.",
+      "file": "stilllife-v1.jpg"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "file": "docs\\specifications\\KOC_AI_Dac_Ta_He_Thong_v3.docx",
+      "sha256": "10d651602026cf5509aee8bac29a7b2fc7973e916057ebb7c9d0ff00eb9c18d5"
+    },
+    {
+      "file": "KOC.AI — Đặc tả yêu cầu phần mềm (SRS).docx",
+      "sha256": "2f57ecfeedfdb93f0fa458b407a7634a2760e1a150ef497243cc2aca5e120cce"
+    },
+    {
+      "file": "SRS KOC.AI Studio v0.1.docx",
+      "sha256": "e46cf58b6ebafac4677bbe71d0d8e7716ce8516eeaae3783e2e04b6850dca9d2"
+    }
+  ],
+  "requirements_per_source": {
+    "KOC_AI_Dac_Ta_He_Thong_v3.docx": 55,
+    "KOC.AI — Đặc tả yêu cầu phần mềm (SRS).docx": 144,
+    "SRS KOC.AI Studio v0.1.docx": 33
+  },
+  "key": "source_document + id; overlapping IDs across documents are not merged"
+}

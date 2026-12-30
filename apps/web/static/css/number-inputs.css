@@ -1,0 +1,10 @@
+.vi-number-input { font-variant-numeric: tabular-nums; }
+.vi-number-extra { display:grid; gap:6px; margin-top:7px; min-width:0; }
+.vi-number-presets { display:flex; gap:5px; flex-wrap:wrap; }
+.vi-number-preset { font:inherit; font-size:11px; padding:6px 9px; border:1px solid rgba(130,111,174,.16); border-radius:12px; background:rgba(211,202,239,.2); color:inherit; cursor:pointer; }
+.vi-number-preset:hover,.vi-number-preset:focus-visible { background:rgba(211,202,239,.5); }
+.vi-number-preset:disabled { opacity:.5; cursor:default; }
+.vi-number-equivalent { color:var(--mu); font-size:11px; font-weight:400; }
+.scenario-control > .vi-number-input,
+.scenario-control > .vi-number-extra { grid-column:1 / -1; width:100%; }
+.scenario-control > .vi-number-extra { margin-top:0; }

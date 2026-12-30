@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-26T01:26:58Z",
+  "fixture_only": true,
+  "business_records_changed": false,
+  "viewports_px": [1100, 390],
+  "checks": [
+    "Vietnamese thousands and decimal separators",
+    "canonical FormData values",
+    "min, max, zero and invalid values",
+    "quick presets for budget, views, engagements and revenue",
+    "number identifiers are not formatted",
+    "readonly fields have no presets",
+    "form reset",
+    "no horizontal overflow",
+    "no JavaScript page errors"
+  ],
+  "page_errors": []
+}

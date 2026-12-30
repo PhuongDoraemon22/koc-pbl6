@@ -1,0 +1,13 @@
+<svg class="clay-filter-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="clay-glyph-relief" x="-35%" y="-35%" width="170%" height="185%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".65" result="alpha"/>
+      <feOffset in="alpha" dy="1.4" result="offset"/>
+      <feFlood flood-color="#665274" flood-opacity=".3" result="shadow-color"/>
+      <feComposite in="shadow-color" in2="offset" operator="in" result="shadow"/>
+      <feSpecularLighting in="alpha" surfaceScale="2.5" specularConstant=".5" specularExponent="22" lighting-color="#ffffff" result="light"><fePointLight x="-100" y="-150" z="180"/></feSpecularLighting>
+      <feComposite in="light" in2="SourceAlpha" operator="in" result="highlight"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="highlight"/></feMerge>
+    </filter>
+  </defs>
+</svg>

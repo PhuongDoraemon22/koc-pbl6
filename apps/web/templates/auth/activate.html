@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block styles %}<link rel="stylesheet" href="{{ asset_url('css/public.css') }}">{% endblock %}
+{% block body_class %}public-page auth-page access-page{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset_url('js/auth.js') }}"></script>{% endblock %}
+{% block content %}
+<nav class="auth-nav"><a class="btn o s" href="/"><i data-lucide="arrow-left"></i>Trang chủ</a></nav>
+<main class="pick" id="main"><div class="auth-container login-container"><h1 class="compact-title">Kích hoạt tài khoản</h1><p>Nhập email được mời và mã mời từ quản trị doanh nghiệp.</p>
+  <form id="activate-form" class="card" data-endpoint="/api/v1/auth/activate">
+    <div id="form-error" class="form-error" role="alert" hidden></div>
+    <label for="full_name">Họ tên</label><input class="inp" id="full_name" name="full_name" minlength="3" maxlength="150" autocomplete="name" required>
+    <label for="email">Email được mời</label><input class="inp" id="email" name="email" type="email" maxlength="254" autocomplete="username" required>
+    <label for="invite_code">Mã mời</label><input class="inp" id="invite_code" name="invite_code" minlength="8" maxlength="64" autocomplete="off" required>
+    <label class="checkbox-row"><input type="checkbox" name="has_account" id="has_account">Dùng tài khoản KOC.AI đã có</label>
+    <label for="password" id="activation-password-label">Đặt mật khẩu</label><div class="password-field"><input class="inp" id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required><button class="icon-btn password-toggle" type="button" data-password="password" title="Hiện mật khẩu" aria-label="Hiện mật khẩu"><i data-lucide="eye"></i></button></div>
+    <div id="activation-confirm"><label for="confirm_password">Nhập lại mật khẩu</label><input class="inp" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required></div>
+    <button class="btn full submit-button" type="submit">Kích hoạt</button><p class="auth-link"><a href="/auth/login">Về đăng nhập</a></p>
+  </form>
+</div></main>
+{% endblock %}

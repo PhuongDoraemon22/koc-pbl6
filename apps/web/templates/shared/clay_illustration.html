@@ -1,0 +1,6 @@
+{% macro clay_illustration(scene, lazy=false) -%}
+<picture class="clay-illustration" data-clay-scene="{{ scene }}" aria-hidden="true">
+  <source srcset="{{ asset_url('images/clay-scenes/' ~ scene ~ '-v1.webp') }}" type="image/webp">
+  <img src="{{ asset_url('images/clay-scenes/' ~ scene ~ '-v1.png') }}" alt="" width="512" height="512" decoding="async"{% if lazy %} loading="lazy"{% endif %}>
+</picture>
+{%- endmacro %}

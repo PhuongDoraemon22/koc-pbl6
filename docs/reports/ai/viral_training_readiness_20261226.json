@@ -1,0 +1,50 @@
+{
+  "checked_at_utc": "2026-12-26T01:26:58Z",
+  "task": "seven_day_viral_or_view_forecast",
+  "decision": "not_trainable_from_current_verified_data",
+  "external_api_used": false,
+  "supabase_observations": {
+    "rows": 2294,
+    "unique_posts": 2135,
+    "target_posts_observed_at_age_6_to_8_days": 98,
+    "target_creators": 21,
+    "targets_with_at_least_10_prior_observed_posts_before_publication": 9,
+    "creators_among_those_targets": 3,
+    "repeated_observation_rows_beyond_first": 159,
+    "same_post_observation_pairs_with_gap_6_to_8_days": 0
+  },
+  "approved_category_v6": {
+    "caption_rows": 526,
+    "exact_target_post_caption_matches": 6,
+    "creators_with_exact_matches": 2
+  },
+  "alternate_public_tiktok_snapshots": {
+    "raw_rows": 630,
+    "unique_posts": 591,
+    "creators": 536,
+    "observed_age_days_range": [
+      7.3,
+      1259.9
+    ],
+    "language_label_available": false,
+    "fixed_forecast_horizon": false,
+    "used_for_training": false
+  },
+  "local_training_hardware": {
+    "gpu": "NVIDIA GeForce RTX 2050 4 GB",
+    "pytorch": "2.9.1+cpu",
+    "cuda_available_to_pytorch": false
+  },
+  "acceptance_thresholds": {
+    "minimum_outcomes": 90,
+    "minimum_creators": 3,
+    "minimum_rows_each_after_temporal_purge": 10
+  },
+  "model_created_or_activated": false,
+  "notes": [
+    "The nine rows with sufficient history do not meet the minimum outcome count or the temporal split requirements.",
+    "Six exact caption matches are insufficient for a creator-held-out text model.",
+    "Current public snapshots have no fixed seven-day target and no verified Vietnamese-language label; they are not a valid replacement dataset.",
+    "No external AI API was called."
+  ]
+}

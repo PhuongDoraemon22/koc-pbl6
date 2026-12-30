@@ -1,0 +1,72 @@
+<section class="idea-workshop home-frame" id="xuong-y-tuong" aria-labelledby="workshop-title" data-workshop>
+  <div class="workshop-ribbon" aria-hidden="true">
+    <span>MỘT Ý TƯỞNG</span><i data-lucide="asterisk"></i><span>NHIỀU CHẤT RIÊNG</span><i data-lucide="asterisk"></i><span>MỘT DẤU ẤN</span>
+  </div>
+  <div class="landing-container">
+    <header class="workshop-heading">
+      <div>
+        <span class="workshop-eyebrow"><i data-lucide="asterisk" aria-hidden="true"></i>NƠI CHẤT RIÊNG THÀNH HÌNH</span>
+        <h2 id="workshop-title">Xưởng <em>ý tưởng.</em></h2>
+      </div>
+      <p class="workshop-intro">Không cần theo khuôn.<br><strong>Cứ bắt đầu bằng chất của bạn.</strong></p>
+    </header>
+    <div class="workshop-layout">
+      <div class="workshop-output">
+        <div class="workshop-artboard">
+          <div class="artboard-topline"><span><i data-lucide="circle-dot" aria-hidden="true"></i>BẢN NHÁP SÁNG TẠO</span><span data-workshop-edition>01 / GẦN GŨI</span></div>
+          <div class="poster-surface">
+            <canvas class="workshop-canvas" width="1080" height="1080" role="img" aria-label="Poster minh hoạ: Chuyện hay bắt đầu từ bạn. Phong cách gần gũi." hidden></canvas>
+            <div class="workshop-fallback">
+              <span>KOC.AI / XƯỞNG Ý TƯỞNG</span>
+              <b>Chuyện hay<br>bắt đầu từ bạn.</b>
+              <div aria-hidden="true">
+                <img class="photo-crop-style" src="/static/images/creator-style-photo.jpg" alt="" width="150" height="150">
+                <img class="photo-crop-camera" src="/static/images/creator-camera-photo.jpg" alt="" width="150" height="150">
+                <img class="photo-crop-recording" src="/static/images/creator-recording-photo.jpg" alt="" width="150" height="150">
+              </div>
+              <span>MỘT Ý TƯỞNG. NHIỀU CHẤT RIÊNG.</span>
+            </div>
+          </div>
+          <div class="artboard-toolbar">
+            <span class="artboard-size">1080 × 1080 <span>/ PNG</span></span>
+            <div class="artboard-actions">
+              <button class="workshop-icon" type="button" data-workshop-reset aria-label="Đặt lại bản nháp" data-tooltip="Đặt lại" disabled><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+              <button class="workshop-download" type="button" data-workshop-download disabled><i data-lucide="download" aria-hidden="true"></i>Tải ảnh</button>
+            </div>
+          </div>
+        </div>
+        <p class="workshop-output-note" role="status" aria-live="polite" data-workshop-status>Mỗi ý tưởng đều có một chất riêng.</p>
+      </div>
+      <div class="workshop-copy">
+        <div class="workshop-dock-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><h3>Một bản nháp. Rất bạn.</h3></div>
+        <form class="workshop-form">
+          <fieldset class="workshop-fields" disabled>
+            <legend class="sr-only">Thiết kế bản nháp chiến dịch</legend>
+            <div class="workshop-label"><label for="campaign-line"><span class="workshop-step" aria-hidden="true">01</span>Câu chuyện của bạn</label><span data-workshop-count aria-hidden="true">26 / 60</span></div>
+            <div class="workshop-input-wrap">
+              <textarea id="campaign-line" name="campaign_line" rows="3" maxlength="60" spellcheck="false">Chuyện hay bắt đầu từ bạn.</textarea>
+              <button class="workshop-icon" type="button" data-workshop-shuffle aria-label="Lấy câu gợi cảm hứng khác" data-tooltip="Một ý tưởng khác"><i data-lucide="shuffle" aria-hidden="true"></i></button>
+            </div>
+            <fieldset class="workshop-moods">
+              <legend><span class="workshop-step" aria-hidden="true">02</span>Chất chiến dịch</legend>
+              <div class="mood-options">
+                {% for value, label, icon in [('connect', 'Gần gũi', 'heart-handshake'), ('bold', 'Bứt phá', 'zap'), ('different', 'Khác biệt', 'orbit')] %}
+                <label class="mood-option mood-{{ value }}">
+                  <input type="radio" name="campaign_mood" value="{{ value }}" {% if loop.first %}checked{% endif %}>
+                  <span><i data-lucide="{{ icon }}" aria-hidden="true"></i>{{ label }}</span>
+                </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+            <div class="workshop-stamp-setting">
+              <span><span class="workshop-step" aria-hidden="true">03</span>Dấu ấn “Đúng chất”</span>
+              <label class="workshop-switch"><input type="checkbox" name="campaign_stamp" checked aria-label="Thêm dấu ấn Đúng chất"><span aria-hidden="true"></span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="workshop-signature" aria-hidden="true"><span>BẬT Ý TƯỞNG.</span><b>Bung chất riêng<i data-lucide="move-up-right"></i></b></div>
+        <p class="workshop-note"><i data-lucide="pencil-line" aria-hidden="true"></i>Bản nháp sáng tạo, không phải kết quả phân tích AI.</p>
+      </div>
+    </div>
+  </div>
+</section>

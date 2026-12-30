@@ -1,0 +1,133 @@
+/* Shared report layout for Marketing, managers and company administrators. */
+.report-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 24px 0 32px;
+}
+.report-chart {
+  min-width: 0;
+}
+.report-visual-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.report-visual-heading h3 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+.report-visual-symbol {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--c);
+  color: #2b2a4c;
+  flex-shrink: 0;
+}
+.report-visual-symbol svg {
+  width: 21px;
+  height: 21px;
+}
+.report-money-list {
+  display: grid;
+  gap: 20px;
+  max-height: 350px;
+  overflow: auto;
+  padding-right: 5px;
+}
+.report-money-list h4 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.report-money-list article > small {
+  display: block;
+  color: var(--mu);
+  font-size: 10px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.report-bar-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 10px;
+  margin-block: 6px;
+  font-size: 10px;
+}
+.report-bar-row > b {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.report-bar-track,
+.report-funnel-track {
+  height: 14px;
+  background: var(--bg);
+  border: 1.5px solid var(--ln);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.report-bar-track > span,
+.report-funnel-track > span {
+  display: block;
+  height: 100%;
+  background: var(--a);
+}
+.report-bar-row[data-kind='revenue'] .report-bar-track > span {
+  background: var(--c);
+}
+.report-funnel {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+.report-funnel li > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+.report-funnel li > div:first-child > b {
+  font-size: 22px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+.report-funnel-track {
+  height: 24px;
+  border-width: 2px;
+}
+.report-funnel [data-measure='clicks'] .report-funnel-track > span {
+  background: var(--f);
+}
+.report-funnel [data-measure='orders'] .report-funnel-track > span {
+  background: var(--c);
+}
+.report-chart-note {
+  color: var(--mu);
+  font-size: 10px;
+  margin: 18px 0 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .report-visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .report-bar-row {
+    grid-template-columns: 52px minmax(0, 1fr) 70px;
+    gap: 6px;
+    font-size: 9px;
+  }
+  .report-visual-heading h3 {
+    font-size: 20px;
+  }
+}

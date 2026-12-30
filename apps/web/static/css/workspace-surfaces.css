@@ -1,0 +1,440 @@
+/* Layout and clay depth only; colors come from the original theme sheets. */
+.workspace-page {
+  --readiness-relief-ink: #43384f;
+}
+
+:root[data-theme="forest"] .workspace-page {
+  --readiness-relief-ink: #344537;
+}
+
+:root[data-theme="dark"] .workspace-page {
+  --readiness-relief-ink: #1d3647;
+}
+
+.workspace-page .home-progress-fold [aria-labelledby="home-quests-title"] {
+  padding: 22px;
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.workspace-page .home-quest > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-page .home-quest > b {
+  white-space: nowrap;
+}
+
+.workspace-page .home-quest progress {
+  width: 100%;
+  max-width: 100%;
+}
+
+.workspace-page .home-metric {
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.workspace-page .campaign-workspace details[data-workbench-menu] > summary {
+  padding: 10px 18px;
+  gap: 10px;
+}
+
+.workspace-page .campaign-stage-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-page .campaign-next-stage {
+  max-width: 100%;
+  white-space: normal;
+}
+.workspace-page .campaign-readiness-ring {
+  box-shadow:
+    4px 6px 12px var(--clay-shadow-color),
+    inset 1px 3px 4px var(--clay-highlight),
+    inset -2px -3px 4px
+      color-mix(in srgb, var(--readiness-relief-ink) 16%, transparent);
+}
+
+.workspace-page .campaign-readiness-ring b {
+  box-shadow: var(--clay-inset);
+}
+
+.workspace-page .campaign-health-flags .chip {
+  padding: 6px 12px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.workspace-page :is(.content-calendar-toolbar, .content-calendar-scroll) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.workspace-page .content-calendar-toolbar {
+  padding: 20px;
+  gap: 16px;
+}
+
+.workspace-page .content-calendar-scroll {
+  padding: 12px;
+  isolation: isolate;
+}
+
+.workspace-page :is(.content-calendar-day, .content-calendar-toolbar > label) {
+  min-width: 0;
+}
+.workspace-page
+  :is(
+    .calendar-scroll,
+    .campaign-gantt,
+    .report-visuals,
+    .workbench-two-column,
+    .dashboard-chart-grid,
+    .clay-insights
+  ) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-page
+  :is(
+    .report-visuals,
+    .workbench-two-column,
+    .dashboard-chart-grid,
+    .clay-insights
+  )
+  > * {
+  min-width: 0;
+}
+
+/* Preserve the current card relief without overriding theme colors. */
+.workspace-page
+  :is(
+    .card:where(:not([class*="tint-"]):not(.home-metric)),
+    .dashboard-panel,
+    .home-section,
+    .operation-section,
+    .workbench-packet,
+    .scenario-comparison,
+    .scenario-editor-layout > section,
+    .workbench-two-column > section:where(:not(.card):not(.operation-section))
+  ) {
+  box-shadow: var(--clay-shadow);
+  min-width: 0;
+}
+
+.workspace-page .operation-section .operation-section {
+  box-shadow: none;
+}
+.workspace-page
+  :is(.campaign-workspace-heading, .campaign-library .studio-page-heading) {
+  box-shadow: var(--clay-shadow);
+}
+.workspace-page .campaign-progress-row:last-child {
+  border-bottom: 0;
+}
+.workspace-page .campaign-kpi-progress {
+  padding: 8px 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+/* Keep detail workspaces compact while retaining the soft clay surface. */
+.workspace-page .studio-page-heading {
+  margin-bottom: 18px;
+}
+
+.workspace-page .operation-section {
+  margin-block: 16px 22px;
+  padding: 18px;
+}
+
+.workspace-page .operation-section > h2,
+.workspace-page .operation-section .studio-section-title h2 {
+  margin-bottom: 11px;
+  font-size: 21px;
+}
+
+.workspace-page .operation-section .studio-section-title {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.workspace-page .operation-section .operation-section {
+  margin-block: 16px;
+  padding: 0;
+}
+
+.workspace-page
+  :is(
+    .studio-main .workbench-context,
+    .studio-main #koc-search-form,
+    .workspace-main .content-calendar-toolbar
+  ) {
+  padding: 15px 18px;
+}
+
+.workspace-page .workbench-metrics {
+  gap: 14px;
+}
+
+.workspace-page .workbench-metrics > div {
+  padding: 16px 18px;
+}
+
+.workspace-page
+  :is(
+    .studio-main .workbench-two-column > section:not(.card):not(.operation-section),
+    .scenario-editor-layout > section,
+    .scenario-comparison,
+    .workbench-packet
+  ) {
+  padding: 18px;
+}
+
+/* Keep table gutters and column wrapping. */
+.workspace-page
+  :is(
+    .tb,
+    .studio-table-wrap,
+    .workbench-table-wrap,
+    .studio-table-scroll,
+    .people-table-wrap
+  ) {
+  border-radius: 18px;
+}
+
+.workspace-page :is(.tb, .studio-table, .people-table) th {
+  font-weight: 700;
+}
+
+.workspace-page :is(.tb, .studio-table, .people-table) :is(th, td) {
+  padding: 12px 14px;
+  line-height: 1.55;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.workspace-page :is(.tb, .studio-table, .people-table) td .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.workspace-page
+  .koc-import-dialog
+  :is(.koc-candidates-table, .koc-import-posts-table)
+  td {
+  vertical-align: top;
+}
+
+.workspace-page .koc-import-dialog .studio-table .studio-link {
+  padding-block: 0;
+}
+/* The expanded activity fold needs its own gutters, not another colored card. */
+.workspace-page .home-review-fold .home-two-columns > .home-section {
+  padding: 22px;
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.workspace-page .home-review-fold :is(.home-activity-row, .home-notice) {
+  align-items: start;
+  padding-block: 16px;
+}
+
+.workspace-page
+  .home-review-fold
+  :is(.home-activity-row, .home-notice):last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.workspace-page
+  .home-review-fold
+  :is(.home-activity-row, .home-notice)
+  > :is(span, b) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-page .home-review-fold .home-notice small {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.8;
+}
+
+.workspace-page .studio-table--compact {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.workspace-page .studio-table--compact:has(.btn, .studio-icon, input, select) {
+  min-width: 360px;
+}
+
+.workspace-page .studio-table--compact :is(th, td),
+.workspace-page #workbench-body .studio-table--compact :is(th, td) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Keep long campaign names inside their column and actions on one row. */
+.workspace-page .campaign-catalog-table {
+  min-width: 1180px;
+}
+
+.workspace-page .campaign-catalog-table :is(th, td):first-child {
+  min-width: 280px;
+}
+
+.workspace-page .campaign-list-name > img {
+  flex: 0 0 64px;
+}
+
+.workspace-page .campaign-list-name > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-page .campaign-list-name :is(b, small) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.workspace-page .campaign-catalog-table .campaign-row-actions {
+  flex-wrap: nowrap;
+}
+
+.workspace-page
+  :is(.tb, .studio-table, .people-table)
+  td
+  :is(small, .studio-muted) {
+  line-height: 1.55;
+}
+
+.workspace-page :is(.tb, .studio-table, .people-table) :is(th, td):first-child {
+  padding-inline-start: 16px;
+}
+
+.workspace-page :is(.tb, .studio-table, .people-table) :is(th, td):last-child {
+  padding-inline-end: 16px;
+}
+
+.workspace-page :is(.inp, .sel, textarea.inp) {
+  min-height: 44px;
+  line-height: 1.65;
+}
+
+.workspace-page :is(input.inp, textarea.inp) {
+  padding: 12px 16px;
+}
+
+.workspace-page :is(select.inp, select.sel) {
+  padding: 12px 38px 12px 16px;
+}
+.workspace-page .koc-import-dialog {
+  --koc-dialog-gutter: 24px;
+  width: min(1120px, calc(100% - 32px));
+  max-width: calc(100% - 32px);
+  padding: var(--koc-dialog-gutter);
+  overscroll-behavior: contain;
+}
+
+.workspace-page .koc-import-dialog > .dialog-title {
+  top: calc(-1 * var(--koc-dialog-gutter));
+  margin: calc(-1 * var(--koc-dialog-gutter))
+    calc(-1 * var(--koc-dialog-gutter)) 24px;
+  padding: 20px var(--koc-dialog-gutter);
+  z-index: 3;
+}
+
+.workspace-page .koc-import-dialog .koc-import-actions {
+  bottom: calc(-1 * var(--koc-dialog-gutter));
+  margin: 24px calc(-1 * var(--koc-dialog-gutter))
+    calc(-1 * var(--koc-dialog-gutter));
+  padding: 16px var(--koc-dialog-gutter);
+  z-index: 2;
+}
+
+.workspace-page :is(.studio-section-title, .dialog-title, .people-heading) {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.workspace-page :is(.workbench-form-grid, .ai-form-grid, .ai-filters) > label {
+  min-width: 0;
+}
+
+.workspace-page .workbench-form-grid {
+  align-items: start;
+}
+
+.workspace-page :is(.workbench-form-grid, .ai-form-grid, .ai-filters) .inp {
+  width: 100%;
+  min-width: 0;
+}
+
+.workspace-page
+  :is(.campaign-row-actions, .operation-form-actions, .people-actions) {
+  row-gap: 12px;
+}
+
+.workspace-page :is(.studio-table-scroll, .tb) + :is(.studio-muted, .wb) {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .workspace-page .home-progress-fold [aria-labelledby="home-quests-title"] {
+    padding: 18px;
+  }
+
+  .workspace-page .home-quest {
+    grid-template-columns: 20px minmax(0, 1fr) 18px;
+  }
+
+  .workspace-page .home-quest > b {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .workspace-page .home-quest > svg:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .workspace-page .koc-import-dialog {
+    --koc-dialog-gutter: 18px;
+  }
+  .workspace-page .home-review-fold .home-two-columns > .home-section {
+    padding: 18px;
+  }
+
+  .workspace-page .home-review-fold :is(.home-activity-row, .home-notice) {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .workspace-page .home-review-fold :is(.home-activity-row, .home-notice) time {
+    grid-column: 2;
+  }
+
+  .workspace-page :is(.tb, .studio-table, .people-table) :is(th, td) {
+    padding: 10px 12px;
+  }
+
+  .workspace-page .campaign-kpi-progress {
+    padding: 8px 14px;
+  }
+
+  .workspace-page :is(.workbench-form-grid, .ai-form-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

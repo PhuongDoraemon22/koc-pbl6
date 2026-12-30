@@ -1,0 +1,158 @@
+/* Rounded clay faces with a visible lower edge. Shadows never change layout. */
+:root {
+  --control-depth: 4px;
+  --control-edge: color-mix(in srgb, var(--pn) 78%, #9b7d9f);
+  --control-shadow: color-mix(in srgb, var(--clay-shadow-color) 85%, #64427322);
+}
+:root[data-theme='forest'] {
+  --control-edge: color-mix(in srgb, var(--pn) 78%, #8e9b79);
+  --control-shadow: #72674a2e;
+}
+:root[data-theme='dark'] {
+  --control-edge: color-mix(in srgb, var(--pn) 70%, #355a70);
+  --control-shadow: #22455a3d;
+}
+.btn, a.btn, .people .btn, .people-dialog .btn {
+  --control-face: color-mix(in srgb, var(--ac) 92%, white);
+  --control-edge: color-mix(in srgb, var(--ac) 78%, #45304f);
+  --control-ink: var(--clay-accent-ink);
+  --control-text-relief: 0 1px 1px #422a5661;
+}
+.btn.o, a.btn.o, .people .btn.o, .people-dialog .btn.o {
+  --control-face: var(--pn);
+  --control-edge: color-mix(in srgb, var(--pn) 78%, var(--mu));
+  --control-ink: var(--ink);
+  --control-text-relief: 0 1px 0 #ffffff75;
+}
+.btn.y, a.btn.y { --control-face: var(--d); --control-edge: #cbb16c; --control-ink: #514630; --control-text-relief: 0 1px 0 #fff8; }
+.btn.r, a.btn.r { --control-face: var(--e); --control-edge: #cc94a8; --control-ink: #6c3b55; --control-text-relief: 0 1px 0 #fff8; }
+.btn.s, a.btn.s { --control-depth: 3px; }
+
+/* A single material for commands, tabs, round controls and account links. */
+:is(
+  .btn, a.btn, .people .btn, .people-dialog .btn,
+  .studio-icon, .icon-btn:not(.password-toggle), .people-icon, .workshop-icon,
+  .workbench-tabs > a, .workbench-tabs > button,
+  .campaign-workspace details[data-workbench-menu] > summary,
+  .workspace-main .tabs > button, .studio-main .tabs > button,
+  .home-shortcuts > a:not(.btn), .home-moods button, .home-filters button,
+  .clay-character-picker > button, .auth-home-link, .auth-switch a[aria-current],
+  .clay-sidebar .studio-nav > a[aria-current], .clay-sidebar .nv.on,
+  .home-page .hero-actions .btn:not(.o), .home-page .finale-copy > .btn,
+  .home-page .campaign-signoff .btn
+) {
+  --control-raised:
+    0 var(--control-depth) 0 -1px var(--control-edge),
+    1px calc(var(--control-depth) + 2px) 4px #4e35592b,
+    3px calc(var(--control-depth) + 5px) 12px var(--control-shadow),
+    inset 2px 4px 6px #ffffff9e,
+    inset -3px -5px 8px color-mix(in srgb, var(--control-edge) 44%, transparent);
+  --control-hover:
+    0 calc(var(--control-depth) + 1px) 0 -1px var(--control-edge),
+    1px calc(var(--control-depth) + 4px) 5px #4e35592b,
+    3px calc(var(--control-depth) + 8px) 15px var(--control-shadow),
+    inset 2px 4px 6px #ffffffb0,
+    inset -3px -5px 8px color-mix(in srgb, var(--control-edge) 44%, transparent);
+  --control-pressed:
+    0 1px 0 var(--control-edge), 1px 2px 4px var(--control-shadow),
+    inset 1px 2px 5px #49315126, inset -1px -1px 2px #ffffff85;
+  background: linear-gradient(175deg,
+    color-mix(in srgb, var(--control-face, var(--pn)) 66%, white) 0%,
+    color-mix(in srgb, var(--control-face, var(--pn)) 96%, white) 23%,
+    var(--control-face, var(--pn)) 70%,
+    color-mix(in srgb, var(--control-face, var(--pn)) 94%, var(--control-edge)));
+  border: 1px solid color-mix(in srgb, var(--control-face, var(--pn)) 55%, white);
+  color: var(--control-ink, var(--ink));
+  box-shadow: var(--control-raised);
+  text-shadow: var(--control-text-relief, 0 1px 0 #ffffff70);
+  transition: translate 140ms ease, scale 140ms ease, box-shadow 140ms ease;
+}
+.btn, a.btn { border-radius: 21px; }
+.btn.s, a.btn.s { border-radius: 15px; }
+.studio-icon, .icon-btn, .people-icon, .workshop-icon { --control-depth: 3px; border-radius: 50%; }
+.workbench-tabs > a, .workbench-tabs > button,
+.workspace-main .tabs > button, .studio-main .tabs > button,
+.home-moods button, .home-filters button, .clay-character-picker > button {
+  --control-depth: 3px;
+}
+
+/* Selected tabs stay raised; the darker inner rim makes the state distinct. */
+.workbench-tabs > [aria-current], .workbench-tabs > [aria-pressed='true'],
+.workspace-main .tabs > button.on, .studio-main .tabs > button.on,
+.workspace-main .tabs > button[aria-pressed='true'], .studio-main .tabs > button[aria-pressed='true'],
+.home-moods button[aria-pressed='true'], .home-filters button[aria-pressed='true'] {
+  --control-face: var(--a);
+  --control-edge: color-mix(in srgb, var(--a) 75%, var(--ac));
+  --control-ink: #514064;
+  --control-text-relief: 0 1px 0 #ffffff80;
+}
+.clay-sidebar .studio-nav > a[aria-current], .clay-sidebar .nv.on {
+  --control-face: var(--ra);
+  --control-edge: color-mix(in srgb, var(--ra) 82%, var(--mu));
+  --control-ink: #594574;
+  border-radius: 21px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(
+    .btn, a.btn, .people .btn, .people-dialog .btn,
+    .studio-icon, .icon-btn:not(.password-toggle), .people-icon, .workshop-icon,
+    .workbench-tabs > a, .workbench-tabs > button,
+    .campaign-workspace details[data-workbench-menu] > summary,
+    .workspace-main .tabs > button, .studio-main .tabs > button,
+    .home-shortcuts > a:not(.btn), .home-moods button, .home-filters button,
+    .clay-character-picker > button, .auth-home-link, .auth-switch a[aria-current],
+    .clay-sidebar .studio-nav > a[aria-current], .clay-sidebar .nv.on,
+    .home-page .hero-actions .btn:not(.o), .home-page .finale-copy > .btn,
+    .home-page .campaign-signoff .btn
+  ):hover:not(:disabled):not([aria-disabled='true']) {
+    translate: 0 -2px;
+    box-shadow: var(--control-hover);
+  }
+}
+:is(
+  .btn, a.btn, .people .btn, .people-dialog .btn,
+  .studio-icon, .icon-btn:not(.password-toggle), .people-icon, .workshop-icon,
+  .workbench-tabs > a, .workbench-tabs > button,
+  .campaign-workspace details[data-workbench-menu] > summary,
+  .workspace-main .tabs > button, .studio-main .tabs > button,
+  .home-shortcuts > a:not(.btn), .home-moods button, .home-filters button,
+  .clay-character-picker > button, .auth-home-link, .auth-switch a[aria-current],
+  .clay-sidebar .studio-nav > a[aria-current], .clay-sidebar .nv.on,
+  .home-page .hero-actions .btn:not(.o), .home-page .finale-copy > .btn,
+  .home-page .campaign-signoff .btn
+):active:not(:disabled):not([aria-disabled='true']) {
+  translate: 0 3px;
+  scale: .985;
+  box-shadow: var(--control-pressed);
+}
+.btn > svg, a.btn > svg, .studio-icon > svg, .people-icon > svg {
+  stroke-width: 2.4;
+  filter: drop-shadow(0 1px 1px #49325645);
+}
+.clay-sidebar .studio-nav > a > svg:first-child,
+.clay-sidebar .studio-nav > button > svg:first-child, .clay-sidebar .nv > svg {
+  stroke-width: 3;
+  filter: url('#clay-glyph-relief');
+}
+.clay-stat-icon, .dashboard-metric > span, .home-entry-icon, .auth-form-symbol {
+  box-shadow: 0 3px 0 -1px color-mix(in srgb, currentColor 28%, #82618b),
+    2px 6px 8px var(--control-shadow), inset 2px 3px 4px #ffffffa6,
+    inset -2px -3px 5px #68467c30;
+}
+
+/* A visibility toggle remains part of its input rather than a floating disc. */
+.password-field .password-toggle, .clay-auth-input .password-toggle,
+.password-field .password-toggle:hover, .clay-auth-input .password-toggle:hover {
+  border: 0; background: transparent; box-shadow: none; text-shadow: none;
+}
+.password-field .password-toggle:active { translate: 0 1px; scale: 1; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, a.btn, .studio-icon, .icon-btn, .people-icon, .workshop-icon,
+    .workbench-tabs > a, .workbench-tabs > button, .tabs > button,
+    .campaign-workspace details[data-workbench-menu] > summary,
+    .home-moods button, .home-filters button, .clay-character-picker > button,
+    .auth-home-link, .auth-switch a, .clay-sidebar .nv, .clay-sidebar .studio-nav > a) {
+    transition: none;
+  }
+}

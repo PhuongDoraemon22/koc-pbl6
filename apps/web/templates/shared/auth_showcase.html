@@ -1,0 +1,24 @@
+<section class="clay-auth-showcase auth-welcome" aria-labelledby="auth-showcase-title">
+  {% if auth_mode == 'register' %}
+  <div class="auth-profile-portrait" aria-hidden="true"><img class="clay-character-woman" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"><img class="clay-character-man" src="/static/images/clay-avatar-pair-v1.png" alt="" width="1774" height="887"></div>
+  <span class="auth-welcome-eyebrow">MỘT KHÔNG GIAN. CẢ HÀNH TRÌNH.</span>
+  <h2 id="auth-showcase-title">Chất riêng của bạn.<br>Khởi đầu của cả đội.</h2>
+  <p>Cùng tạo nên những kết nối đáng nhớ.</p>
+  {% include "shared/register_steps.html" %}
+  <div class="auth-aside-note"><i data-lucide="sparkles" aria-hidden="true"></i><p>Từ một ý tưởng nhỏ,<br>đến dấu ấn của cả đội.</p></div>
+  {% else %}
+  <span class="auth-welcome-eyebrow"><i data-lucide="sparkles" aria-hidden="true"></i>CHÀO MỪNG ĐẾN KOC.AI STUDIO</span>
+  <h2 id="auth-showcase-title">Một góc riêng.<br><em>Nhiều ý tưởng hay.</em></h2>
+  <p>Tìm đúng người, cùng kể chuyện<br>và tạo nên điều đáng nhớ.</p>
+  <div class="clay-auth-cast auth-welcome-art" aria-hidden="true">
+    <span class="auth-art-backdrop"></span>
+    <img class="clay-character-woman" src="/static/images/clay-creator-v1.png" alt="" width="1536" height="1024">
+    <img class="clay-character-man" src="/static/images/clay-creator-male-v1.png" alt="" width="1536" height="1024">
+    <span class="auth-art-star">✦</span>
+    <span class="auth-art-note"><i data-lucide="heart" aria-hidden="true"></i>Mỗi người một chất.</span>
+    <span class="auth-art-ledge"></span>
+  </div>
+  <div class="auth-welcome-footer"><span><i data-lucide="lightbulb" aria-hidden="true"></i>Ý tưởng đẹp.</span><span><i data-lucide="heart-handshake" aria-hidden="true"></i>Kết nối hay.</span></div>
+  {% endif %}
+  {% include "shared/character_picker.html" %}
+</section>

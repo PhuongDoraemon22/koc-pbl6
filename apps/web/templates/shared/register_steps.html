@@ -1,0 +1,25 @@
+  <section class="signup-intro" aria-label="Tiến trình đăng ký">
+    <ol class="signup-steps" aria-label="Tiến trình đăng ký">
+      {% for title, short, detail in [
+        ('Doanh nghiệp', 'Doanh nghiệp', 'Thông tin pháp lý'),
+        ('Người đại diện', 'Đại diện', 'Tài khoản quản trị'),
+        ('Giấy tờ xác minh', 'Giấy tờ', 'Hồ sơ doanh nghiệp'),
+        ('Xác minh email', 'Xác minh', 'Xác nhận và gửi hồ sơ')
+      ] %}
+      <li data-step-indicator="{{ loop.index0 }}" class="{{ 'cu' if loop.first else '' }}"
+          {% if loop.first %}aria-current="step"{% endif %}>
+        <button type="button" data-step-link="{{ loop.index0 }}" disabled>
+          <span class="step-number">
+            <span>0{{ loop.index }}</span>
+            <i data-lucide="check" aria-hidden="true"></i>
+          </span>
+          <span class="step-label">
+            <b class="desktop-step-label">{{ title }}</b>
+            <b class="mobile-step-label">{{ short }}</b>
+            <small>{{ detail }}</small>
+          </span>
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>

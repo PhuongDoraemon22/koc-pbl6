@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "shared/brand.html" import brand %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ asset_url('css/public.css') }}">
+{% endblock %}
+{% block body_class %}public-page auth-page access-page auth-studio-page{% endblock %}
+{% block theme_styles %}<link rel="stylesheet" href="{{ asset_url('css/auth-studio.css') }}">{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ asset_url('js/auth.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="auth-scene">
+  <nav class="auth-nav" aria-label="Điều hướng tài khoản">
+    {{ brand() }}
+    <a class="auth-home-link" href="/"><i data-lucide="arrow-left" aria-hidden="true"></i>Về trang chủ</a>
+  </nav>
+  <main class="auth-studio auth-studio--login" id="main">
+    {% set auth_mode = 'login' %}{% include "shared/auth_showcase.html" %}
+    <div class="auth-container login-container">
+      <nav class="auth-switch" aria-label="Chọn đăng nhập hoặc đăng ký"><a href="/auth/login" aria-current="page">Đăng nhập</a><a href="/auth/register">Đăng ký doanh nghiệp</a></nav>
+      <span class="auth-form-symbol" aria-hidden="true"><i data-lucide="door-open"></i></span>
+      <h1>Đăng nhập</h1>
+      <p>Chào bạn trở lại. Ý tưởng hay đang chờ!</p>
+      <form id="login-form" class="card" data-endpoint="/api/v1/auth/login">
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+        <label for="email">Email doanh nghiệp</label>
+        <div class="clay-auth-input"><i data-lucide="mail" aria-hidden="true"></i><input class="inp" id="email" name="email" type="email" placeholder="ten@congty.vn"
+               autocomplete="username" maxlength="254" required></div>
+        <label for="password">Mật khẩu</label>
+        <div class="password-field clay-auth-input"><i data-lucide="lock-keyhole" aria-hidden="true"></i>
+          <input class="inp" id="password" name="password" type="password" placeholder="Nhập mật khẩu"
+                 autocomplete="current-password" maxlength="128" required>
+          <button class="icon-btn password-toggle" type="button" data-password="password"
+                  title="Hiện mật khẩu" aria-label="Hiện mật khẩu" aria-pressed="false">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+        <button class="btn full submit-button" type="submit">
+          <span>Đăng nhập</span><i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+        <p class="auth-link">Chưa có không gian riêng? <a href="/auth/register">Đăng ký doanh nghiệp</a></p>
+      </form>
+      <a class="auth-invitation" href="/auth/activate"><span><i data-lucide="mail-open" aria-hidden="true"></i></span><span><b>Bạn có lời mời tham gia?</b><small>Kích hoạt tài khoản của bạn</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </main>
+</div>
+{% endblock %}

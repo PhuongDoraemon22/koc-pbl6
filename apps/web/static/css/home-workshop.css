@@ -1,0 +1,656 @@
+.workshop-nav,
+.hero-workshop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.workshop-nav {
+  min-height: 44px;
+  margin-left: auto;
+  margin-right: 28px;
+}
+.workshop-nav > svg,
+.hero-workshop-link > svg {
+  width: 17px;
+  height: 17px;
+}
+.hero-workshop-link {
+  min-height: 38px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--ln);
+}
+.hero-workshop-link > svg:last-child {
+  transition: transform 180ms ease;
+}
+.hero-workshop-link:hover > svg:last-child {
+  transform: translate(3px, 3px);
+}
+.idea-workshop {
+  --workshop-paper: #f6f4fa;
+  position: relative;
+  margin: 40px 0 28px;
+  padding-bottom: 72px;
+  border-block: 1px solid var(--ln);
+  background: var(--workshop-paper);
+  scroll-margin-top: 76px;
+}
+.workshop-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 48px;
+  margin-bottom: 48px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--c);
+  font-size: 11px;
+  font-weight: 700;
+}
+.workshop-ribbon > svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.workshop-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 38px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--ln);
+}
+.workshop-heading h2 {
+  margin: 12px 0 0;
+  padding-right: 8px;
+  font-size: 64px;
+  line-height: 1.15;
+}
+.workshop-heading h2 em {
+  display: inline-block;
+  padding: 0 8px 4px;
+  background: var(--e);
+  font-style: normal;
+  transform: rotate(-2deg);
+}
+.workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+}
+.workshop-copy,
+.workshop-output {
+  min-width: 0;
+}
+.workshop-copy {
+  padding-left: 32px;
+  border-left: 1px solid #2b2a4c40;
+}
+.workshop-dock-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.workshop-dock-heading h3 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.3;
+}
+.workshop-dock-heading > svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.workshop-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.workshop-eyebrow > svg {
+  width: 22px;
+  height: 22px;
+}
+.workshop-intro {
+  max-width: 340px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.workshop-fields,
+.workshop-moods {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.workshop-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.workshop-label > label,
+.workshop-stamp-setting > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.workshop-step {
+  display: inline-block;
+  margin-right: 8px;
+  color: #65617e;
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.workshop-label .workshop-step,
+.workshop-stamp-setting .workshop-step {
+  margin-right: 0;
+}
+.workshop-label > span {
+  color: #575570;
+  font-size: 10px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.workshop-input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--clay-shadow-sm);
+}
+.workshop-input-wrap:focus-within {
+  outline: 3px solid var(--ac);
+  outline-offset: 4px;
+}
+.workshop-input-wrap textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font:
+    600 16px/1.65 'Be Vietnam Pro',
+    sans-serif;
+  resize: vertical;
+}
+.workshop-moods {
+  margin-top: 30px;
+}
+.workshop-moods > legend {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mood-option {
+  position: relative;
+  cursor: pointer;
+}
+.mood-option > input,
+.workshop-switch > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.mood-option > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 94px;
+  padding: 12px 6px;
+  border: 2px solid #2b2a4c30;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  transition:
+    background 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+.mood-option svg {
+  width: 25px;
+  height: 25px;
+  flex: none;
+}
+.mood-option:hover > span {
+  border-color: var(--ln);
+}
+.mood-connect > span {
+  background: #dceee3;
+}
+.mood-bold > span {
+  background: #f9d7e2;
+}
+.mood-different > span {
+  background: #d7e9f7;
+}
+.mood-option > input:checked + span {
+  border-color: var(--ln);
+  box-shadow: var(--clay-shadow-sm);
+  font-weight: 700;
+  transform: translate(-1px, -1px);
+}
+.mood-connect > input:checked + span {
+  background: var(--c);
+}
+.mood-bold > input:checked + span {
+  background: var(--e);
+}
+.mood-different > input:checked + span {
+  background: var(--f);
+}
+.workshop-stamp-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed #2b2a4c55;
+  font-size: 12px;
+}
+.workshop-stamp-setting > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.workshop-stamp-setting > span > svg {
+  width: 18px;
+  height: 18px;
+}
+.workshop-switch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  flex: none;
+  cursor: pointer;
+}
+.workshop-switch > span {
+  display: block;
+  width: 44px;
+  height: 25px;
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  background: #fff;
+  transition: background 150ms ease;
+}
+.workshop-switch > span::after {
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 150ms ease;
+}
+.workshop-switch > input:checked + span {
+  background: var(--d);
+}
+.workshop-switch > input:checked + span::after {
+  transform: translateX(19px);
+}
+.mood-option > input:focus-visible + span,
+.workshop-switch > input:focus-visible + span,
+.idea-workshop button:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 4px;
+}
+.workshop-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 20px 0 0;
+  color: #575570;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.workshop-note svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+}
+.workshop-signature {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid #2b2a4c40;
+}
+.workshop-signature > span {
+  font-size: 9px;
+  font-weight: 600;
+}
+.workshop-signature > b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font:
+    700 28px/1.25 'Be Vietnam Pro',
+    sans-serif;
+}
+.workshop-signature svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.workshop-artboard {
+  overflow: visible;
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--clay-shadow-sm);
+}
+.artboard-topline,
+.artboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 15px;
+}
+.artboard-topline {
+  background: var(--d);
+  border-bottom: 1px solid var(--ln);
+  font-size: 8px;
+  font-weight: 600;
+}
+.artboard-topline > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.artboard-topline svg {
+  width: 12px;
+  height: 12px;
+}
+.poster-surface {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--c);
+}
+.workshop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.workshop-canvas[hidden],
+.workshop-fallback[hidden] {
+  display: none;
+}
+.workshop-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 15px;
+  padding: 30px;
+}
+.workshop-fallback > span {
+  font-size: 9px;
+  font-weight: 700;
+}
+.workshop-fallback > b {
+  font:
+    800 38px/1.2 'Be Vietnam Pro',
+    sans-serif;
+}
+.workshop-fallback > div {
+  display: flex;
+  gap: 12px;
+}
+.workshop-fallback img {
+  min-width: 0;
+  width: calc((100% - 24px) / 3);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 6px solid #fff;
+  box-shadow: var(--clay-shadow-sm);
+}
+.artboard-toolbar {
+  min-height: 62px;
+  border-top: 1px solid var(--ln);
+}
+.artboard-size {
+  font-size: 10px;
+  font-weight: 600;
+}
+.artboard-size > span {
+  color: var(--mu);
+  font-size: 9px;
+  font-weight: 400;
+}
+.artboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.workshop-icon,
+.workshop-download {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.workshop-icon:hover {
+  background: var(--d);
+}
+.workshop-icon svg,
+.workshop-download svg {
+  width: 19px;
+  height: 19px;
+}
+.workshop-download {
+  gap: 7px;
+  width: auto;
+  padding: 0 15px;
+  border: 1px solid var(--ln);
+  background: var(--d);
+  box-shadow: var(--clay-shadow-sm);
+  font:
+    600 12px 'Be Vietnam Pro',
+    sans-serif;
+}
+.workshop-download:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--clay-shadow-sm);
+}
+.idea-workshop button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.workshop-icon[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 9px);
+  right: 0;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.workshop-icon[data-tooltip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.workshop-output-note {
+  min-height: 40px;
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+}
+@media (max-width: 1150px) {
+  .workshop-layout {
+    gap: 28px;
+  }
+  .workshop-copy {
+    padding-left: 22px;
+  }
+  .workshop-heading h2 {
+    font-size: 56px;
+  }
+  .workshop-dock-heading h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 800px) {
+  .workshop-nav {
+    display: none;
+  }
+  .workshop-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    max-width: 590px;
+  }
+  .workshop-heading h2 {
+    font-size: 48px;
+  }
+  .workshop-heading {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .workshop-copy {
+    padding: 0;
+    border: 0;
+  }
+  .workshop-ribbon {
+    gap: 18px;
+    margin-bottom: 40px;
+    font-size: 9px;
+  }
+  .workshop-intro {
+    max-width: 400px;
+    margin-bottom: 0;
+  }
+  .workshop-artboard {
+    margin: 0 6px;
+  }
+}
+@media (max-width: 480px) {
+  .idea-workshop {
+    margin-top: 25px;
+    padding-bottom: 32px;
+    scroll-margin-top: 68px;
+  }
+  .workshop-ribbon {
+    gap: 12px;
+    padding-inline: 14px;
+    font-size: 8px;
+  }
+  .workshop-ribbon > span:last-child,
+  .workshop-ribbon > svg:last-of-type {
+    display: none;
+  }
+  .workshop-heading h2 {
+    font-size: 42px;
+  }
+  .workshop-intro {
+    font-size: 13px;
+  }
+  .workshop-artboard {
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .artboard-topline {
+    min-height: 42px;
+    padding: 7px 9px;
+    font-size: 7px;
+  }
+  .artboard-size {
+    font-size: 9px;
+  }
+  .artboard-size > span {
+    display: none;
+  }
+  .artboard-toolbar {
+    padding-inline: 9px;
+  }
+  .artboard-actions {
+    gap: 5px;
+  }
+  .workshop-fallback {
+    gap: 10px;
+    padding: 18px;
+  }
+  .workshop-fallback > b {
+    font-size: 27px;
+  }
+  .workshop-fallback > span {
+    font-size: 7px;
+  }
+}
+@media (max-width: 350px) {
+  .workshop-heading h2 {
+    font-size: 36px;
+  }
+  .mood-options {
+    gap: 5px;
+  }
+  .mood-option > span {
+    gap: 10px;
+    padding: 10px 4px;
+    font-size: 10px;
+  }
+  .mood-option svg {
+    width: 23px;
+    height: 23px;
+  }
+}

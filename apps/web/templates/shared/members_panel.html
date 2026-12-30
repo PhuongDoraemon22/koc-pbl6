@@ -1,0 +1,54 @@
+{% from "shared/clay_illustration.html" import clay_illustration %}
+<template id="members-template">
+  <section class="people" aria-labelledby="people-title">
+    <header class="people-heading clay-illustrated-heading">
+      <div><p class="people-company"></p><h1 id="people-title">Nhân sự</h1><p class="clay-heading-description">Kết nối đội ngũ, phân công vai trò và quản lý lời mời.</p></div>
+      {{ clay_illustration('teamwork') }}
+      <div class="people-actions">
+        <button type="button" class="people-icon" data-people-action="refresh" aria-label="Tải lại danh sách" title="Tải lại danh sách"><i data-lucide="refresh-cw"></i></button>
+        <button type="button" class="btn" data-people-action="invite"><i data-lucide="user-plus"></i>Mời thành viên</button>
+      </div>
+    </header>
+    <div class="people-tabs" role="tablist" aria-label="Danh sách nhân sự">
+      <button type="button" role="tab" id="people-members-tab" aria-controls="people-panel" aria-selected="true" data-people-tab="members">Thành viên <span data-count="members">0</span></button>
+      <button type="button" role="tab" id="people-invitations-tab" aria-controls="people-panel" aria-selected="false" tabindex="-1" data-people-tab="invitations">Lời mời <span data-count="invitations">0</span></button>
+    </div>
+    <div id="people-panel" role="tabpanel" aria-labelledby="people-members-tab">
+      <div class="people-filters">
+        <label class="people-search"><i data-lucide="search" aria-hidden="true"></i><span class="sr-only">Tìm tên hoặc email</span><input class="inp" name="people-search" type="search" placeholder="Tìm tên hoặc email..." maxlength="100" autocomplete="off"></label>
+        <label>Vai trò<select class="inp" name="people-role"><option value="">Tất cả vai trò</option><option value="marketing">Marketing</option><option value="marketing_manager">Quản lý Marketing</option><option value="business_admin">Quản trị doanh nghiệp</option></select></label>
+        <label>Trạng thái<select class="inp" name="people-status"></select></label>
+      </div>
+      <div class="people-notice" role="status" hidden></div>
+      <div class="people-results" aria-live="polite"></div>
+      <footer class="people-pagination">
+        <span data-people-total></span>
+        <div><button type="button" class="people-icon" data-people-action="previous" title="Trang trước" aria-label="Trang trước"><i data-lucide="chevron-left"></i></button><span data-people-page></span><button type="button" class="people-icon" data-people-action="next" title="Trang sau" aria-label="Trang sau"><i data-lucide="chevron-right"></i></button></div>
+      </footer>
+    </div>
+  </section>
+  <dialog class="people-dialog" id="people-invite-dialog" aria-labelledby="invite-title">
+    <div class="dialog-title"><h2 id="invite-title">Mời thành viên</h2><button type="button" class="people-icon" data-people-close title="Đóng" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <form id="people-invite-form" novalidate>
+      <fieldset>
+        <label for="invite-email">Email <span aria-hidden="true">*</span></label><input class="inp" id="invite-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="invite-name">Họ và tên</label><input class="inp" id="invite-name" name="full_name" maxlength="150" autocomplete="name">
+        <label for="invite-role">Vai trò</label><select class="inp" id="invite-role" name="role"><option value="marketing">Marketing</option><option value="marketing_manager">Quản lý Marketing</option></select>
+      </fieldset>
+      <p class="people-expiry"><i data-lucide="clock-3"></i>Lời mời có hiệu lực trong 7 ngày.</p>
+      <p class="form-error" id="people-invite-error" role="alert" hidden></p>
+      <div class="people-dialog-actions"><button class="btn o" type="button" data-people-close>Hủy</button><button class="btn" type="submit"><i data-lucide="send"></i>Tạo lời mời</button></div>
+    </form>
+  </dialog>
+  <dialog class="people-dialog" id="people-share-dialog" aria-labelledby="share-title">
+    <div class="dialog-title"><h2 id="share-title">Lời mời thành viên</h2><button type="button" class="people-icon" data-people-close title="Đóng" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <div id="people-share-content"></div>
+    <div class="people-dialog-actions"><button class="btn o" type="button" data-people-close>Đóng</button></div>
+  </dialog>
+  <dialog class="people-dialog" id="people-confirm-dialog" aria-labelledby="people-confirm-title">
+    <div class="dialog-title"><h2 id="people-confirm-title"></h2><button type="button" class="people-icon" data-people-close title="Đóng" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <p id="people-confirm-message"></p>
+    <p class="form-error" id="people-confirm-error" role="alert" hidden></p>
+    <div class="people-dialog-actions"><button type="button" class="btn o" data-people-close>Hủy</button><button type="button" class="btn" data-people-action="confirm"></button></div>
+  </dialog>
+</template>

@@ -1,0 +1,179 @@
+.koc-import-toolbar,
+.koc-import-summary,
+.koc-import-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.koc-import-toolbar label {
+  display: grid;
+  gap: 6px;
+}
+.koc-import-pagination > div {
+  flex-wrap: wrap;
+}
+.koc-import-dialog {
+  width: min(1040px, calc(100% - 24px));
+}
+.koc-import-dialog h2 {
+  font-size: 24px;
+}
+.koc-import-dialog > .dialog-title {
+  position: sticky;
+  top: -18px;
+  padding: 12px 0;
+  background: var(--pn);
+  z-index: 2;
+  border-bottom: 1px solid var(--ln);
+}
+.koc-import-actions {
+  position: sticky;
+  bottom: -18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ln);
+  background: var(--pn);
+  z-index: 1;
+}
+.koc-import-dialog .studio-table :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 360px;
+}
+.koc-import-dialog .koc-candidates-table {
+  min-width: 1180px;
+  table-layout: fixed;
+}
+.koc-candidates-table th:nth-child(1) {
+  width: 64px;
+}
+.koc-candidates-table th:nth-child(2) {
+  width: 210px;
+}
+.koc-candidates-table th:nth-child(3) {
+  width: 110px;
+}
+.koc-candidates-table th:nth-child(4) {
+  width: 300px;
+}
+.koc-candidates-table th:nth-child(5) {
+  width: 180px;
+}
+.koc-candidates-table th:nth-child(6) {
+  width: 160px;
+}
+.koc-candidates-table th:nth-child(7) {
+  width: 144px;
+}
+.koc-candidates-table .campaign-row-actions {
+  flex-wrap: nowrap;
+}
+.koc-import-dialog .koc-import-posts-table {
+  min-width: 1120px;
+  table-layout: fixed;
+}
+.koc-import-posts-table th:first-child {
+  width: 38%;
+}
+.koc-import-posts-table th:nth-child(2) {
+  width: 140px;
+}
+.koc-import-dialog > .dialog-title {
+  top: 0;
+}
+.koc-import-dialog .koc-import-actions {
+  bottom: 0;
+  margin-top: 24px;
+  padding-block: 16px;
+  isolation: isolate;
+}
+.koc-import-dialog h3 {
+  font-size: 18px;
+  margin: 20px 0 12px;
+}
+.koc-import-upload {
+  display: grid;
+  gap: 16px;
+}
+.koc-import-upload > button {
+  justify-self: start;
+}
+.koc-import-file {
+  margin: 0;
+}
+.koc-import-file span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.koc-import-source {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 20px 0;
+}
+.koc-import-source dt {
+  color: var(--mu);
+}
+.koc-import-source dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.koc-import-dialog .studio-table-scroll {
+  max-width: 100%;
+}
+.koc-import-dialog details {
+  margin: 20px 0;
+}
+.koc-collection-dialog .koc-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.koc-collection-dialog .koc-import-actions .koc-import-consent {
+  flex-basis: 100%;
+}
+.koc-import-dialog .koc-import-consent {
+  margin: 24px 0 16px;
+  align-items: start;
+  white-space: normal;
+}
+.koc-import-consent span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.koc-import-dialog .koc-import-consent input {
+  flex: 0 0 auto;
+}
+@media (max-width: 600px) {
+  .koc-collection-dialog .koc-import-actions {
+    position: static;
+  }
+  .koc-scan-dialog .studio-table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .koc-scan-dialog .studio-table th,
+  .koc-scan-dialog .studio-table td {
+    padding: 10px;
+    white-space: normal;
+  }
+  .koc-scan-dialog .studio-table th:first-child {
+    width: 55%;
+  }
+  .koc-import-source {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .koc-import-source dd {
+    margin-bottom: 10px;
+  }
+  .koc-import-dialog .workbench-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .koc-import-dialog h2 {
+    font-size: 22px;
+  }
+}

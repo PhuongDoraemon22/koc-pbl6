@@ -1,0 +1,146 @@
+<div class="home-story home-frame" id="hanh-trinh" data-scroll-story>
+  <div class="story-stage">
+    <nav class="story-chapters landing-container" aria-label="Hành trình chiến dịch">
+      {% for anchor, label in [('y-tuong', 'Ý tưởng'), ('chon-nguoi', 'Chọn người'), ('cung-lam', 'Cùng làm'), ('bat-dau', 'Bắt đầu')] %}
+      <a href="#{{ anchor }}" data-story-go="{{ loop.index0 }}" {% if loop.first %}aria-current="step"{% endif %}>
+        <span class="chapter-number">0{{ loop.index }}</span><span>{{ label }}</span>
+      </a>
+      {% endfor %}
+      <span class="story-progress" aria-hidden="true"><span></span></span>
+    </nav>
+    <div class="story-canvas landing-container">
+      <section class="story-scene story-idea" id="y-tuong" data-story-scene="0" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true"><span class="campaign-stripe"></span><span class="campaign-watermark">✦</span></div>
+        <div class="hero-edition" aria-hidden="true"><span>Ý TƯỞNG CÓ CHẤT.</span><span>KẾT NỐI CÓ LÝ DO.</span></div>
+        <div class="marketing-copy">
+          <p class="hero-wordmark"><i data-lucide="sparkles" aria-hidden="true"></i>MỘT STUDIO. NHIỀU CHẤT RIÊNG.</p>
+          <h1 id="hero-title" class="marketing-headline"><span class="hero-title-line">Đúng người.</span><span class="hero-title-line">Bật <em>chất riêng.</em></span></h1>
+          <p class="hero-copy">Một góc làm việc đầy cảm hứng cho chiến dịch KOC.<br>Tìm người phù hợp. Biến ý tưởng thành kế hoạch.<br>Cùng đội ngũ tạo nên dấu ấn của riêng bạn.</p>
+          <div class="actions hero-actions">
+            <a class="btn" href="/auth/register">Đăng ký doanh nghiệp<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn o" href="/auth/login">Đăng nhập</a>
+          </div>
+          <a class="hero-workshop-link" href="#xuong-y-tuong"><i data-lucide="wand-sparkles" aria-hidden="true"></i>Khám phá xưởng ý tưởng<i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="story-creator-stage" aria-hidden="true"><span class="story-creator-arch"></span><img class="story-creator-woman" src="/static/images/clay-creator-v1.png" alt="" width="1536" height="1024"><img class="story-creator-man" src="/static/images/clay-creator-male-v1.png" alt="" width="1536" height="1024"><span class="story-creator-note"><i data-lucide="heart-handshake"></i>Mỗi kết nối, một câu chuyện mới.</span></div>
+        <a class="hero-stamp" href="#xuong-y-tuong" aria-label="Bật ý tưởng tại xưởng sáng tạo"><span>Bật ý tưởng<i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+        <span class="hero-spark" aria-hidden="true"><i data-lucide="asterisk"></i></span>
+        <a class="hero-scroll-cue" href="#chon-nguoi" data-hero-next><span>Một ý tưởng sẽ đi đến đâu?</span><i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      </section>
+
+      <section class="story-scene story-match" id="chon-nguoi" data-story-scene="1" aria-labelledby="match-title">
+        <div class="scene-print" aria-hidden="true"><span>Cùng tần số.</span><b>02</b></div>
+        <div class="story-scene-heading">
+          <span class="story-kicker"><i data-lucide="scan-search" aria-hidden="true"></i>CHỌN NGƯỜI / GIỮ ĐÚNG CHẤT</span>
+          <h2 id="match-title">Chọn người<br><em>cùng tần số.</em></h2>
+          <p>Một góc nhìn hợp gu. Một cộng đồng hợp chất.<br>Một câu chuyện khiến người ta dừng lại.</p>
+        </div>
+        <article class="brief-paper" aria-label="Brief chiến dịch minh hoạ">
+          <div class="paper-topline"><span><i data-lucide="scan-line" aria-hidden="true"></i>CHẤT CỦA CHIẾN DỊCH</span><small>Brief minh hoạ</small></div>
+          <h3>Ra mắt điều <em>khác biệt.</em></h3>
+          <dl>
+            <div><dt>Mục tiêu</dt><dd>Được biết đến</dd></div>
+            <div><dt>Giọng kể</dt><dd>Tự nhiên, gần gũi</dd></div>
+            <div><dt>Điều quan trọng</dt><dd>Đúng người, đúng chất</dd></div>
+          </dl>
+          <span class="paper-signoff"><i data-lucide="fingerprint" aria-hidden="true"></i>Chất riêng của bạn. Người kể phù hợp.</span>
+        </article>
+        <div class="selection-paper">
+          <span class="selection-caption"><i data-lucide="aperture" aria-hidden="true"></i>MỖI KẾT NỐI. MỘT CHẤT RIÊNG.<small>Cùng tìm người phù hợp</small></span>
+          <div class="casting-art" aria-hidden="true"><span class="casting-mat"></span><span class="casting-word">HỢP GU.</span><span class="casting-seal"><i data-lucide="audio-lines"></i>CÙNG<br>TẦN SỐ</span></div>
+          <div class="selection-portraits" aria-hidden="true">
+            {% for symbol, tone in [('sparkles', 'a'), ('heart-handshake', 'c'), ('target', 'd')] %}
+            <span class="clay-casting-token tint-{{ tone }}"><i data-lucide="{{ symbol }}"></i></span>
+            {% endfor %}
+          </div>
+          <ul class="selection-reasons" aria-label="Tiêu chí lựa chọn">
+            <li><i data-lucide="check" aria-hidden="true"></i>Đúng khán giả</li>
+            <li><i data-lucide="check" aria-hidden="true"></i>Hợp nội dung</li>
+            <li><i data-lucide="check" aria-hidden="true"></i>Vừa ngân sách</li>
+          </ul>
+          <p><i data-lucide="sparkles" aria-hidden="true"></i>AI đưa ra lý do. <b>Bạn giữ quyền lựa chọn.</b></p>
+        </div>
+      </section>
+
+      <section class="story-scene story-team" id="cung-lam" data-story-scene="2" aria-labelledby="team-title">
+        <div class="scene-print" aria-hidden="true"><span>Cùng làm.</span><b>03</b></div>
+        <div class="story-scene-heading">
+          <span class="story-kicker"><i data-lucide="handshake" aria-hidden="true"></i>CÙNG LÀM / KHÔNG AI ĐỨNG NGOÀI</span>
+          <h2 id="team-title">Một ý tưởng hay.<br><em>Cả đội làm nên chuyện.</em></h2>
+          <p>Mỗi người một thế mạnh. Cùng một hướng đi.</p>
+        </div>
+        <div class="campaign-paper" aria-label="Hồ sơ chiến dịch minh hoạ">
+          <span class="campaign-tab">BẢN PHÁC THẢO CỦA TEAM</span>
+          <div class="campaign-cover studio-board-art" aria-hidden="true"><span><i data-lucide="sparkles"></i>Ý tưởng thành hình.</span><div class="studio-board-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="campaign-miniatures" aria-hidden="true">{% for symbol in ['palette', 'users-round', 'chart-no-axes-combined'] %}<span><i data-lucide="{{ symbol }}"></i></span>{% endfor %}</div>
+          <div class="campaign-caption"><span>CÙNG MỘT MỤC TIÊU.</span><b>Cùng tạo khác biệt.</b><small>Minh hoạ chiến dịch</small></div>
+        </div>
+        {% for icon, title, action, body, color in [
+          ('palette', 'Marketing', 'Bật ý tưởng', 'Đặt chất riêng lên bàn.', 'a'),
+          ('chart-no-axes-combined', 'Quản lý Marketing', 'Chốt hướng đi', 'Cùng chọn điều đáng làm.', 'c'),
+          ('building-2', 'Quản trị doanh nghiệp', 'Tiếp nguồn lực', 'Biến dự định thành hành động.', 'd'),
+          ('shield-check', 'Admin hệ thống', 'Giữ nền tảng', 'Để cả đội yên tâm sáng tạo.', 'f')
+        ] %}
+        <article class="team-paper team-paper-{{ loop.index }} tint-{{ color }}">
+          <span class="team-role-icon"><i data-lucide="{{ icon }}" aria-hidden="true"></i></span>
+          <div><span class="role-action">{{ action }}</span><h3>{{ title }}</h3><p>{{ body }}</p></div>
+          <span class="role-order" aria-hidden="true">0{{ loop.index }}</span>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="story-scene story-finale" id="bat-dau" data-story-scene="3" aria-labelledby="finale-title">
+        <div class="finale-backdrop" aria-hidden="true"><span class="record-band"></span></div>
+        <figure class="finale-record" aria-label="Album Bật chất của KOC.AI, với bìa ảnh nhà sáng tạo và đĩa vinyl hé ra phía sau.">
+          <div class="record-artwork">
+            <div class="vinyl-disc">
+              <div class="vinyl-grooves" aria-hidden="true">{% for ring in range(11) %}<span style="--groove: {{ ring }}"></span>{% endfor %}</div>
+              <div class="vinyl-label">
+                <span class="vinyl-brand">KOC.AI <b>STUDIO</b></span>
+                <img src="/static/images/clay-creator-male-v1.png" alt="Nhân vật nam minh họa trên nhãn đĩa ý tưởng" width="1536" height="1024">
+                <span class="vinyl-edition">MẶT A / CHẤT RIÊNG</span>
+              </div>
+              <span class="vinyl-spindle" aria-hidden="true"></span>
+            </div>
+            <div class="record-sleeve">
+              <div class="sleeve-topline"><span>KOC.AI / STUDIO</span><i data-lucide="asterisk" aria-hidden="true"></i></div>
+              <img class="sleeve-photo" src="/static/images/clay-creator-v1.png" alt="Nhân vật nữ minh họa trên bìa đĩa ý tưởng" width="1536" height="1024">
+              <div class="sleeve-title" aria-hidden="true"><span>BẬT</span><span>CHẤT.</span></div>
+              <span class="sleeve-edition">TUYỂN TẬP Ý TƯỞNG</span>
+            </div>
+          </div>
+          <figcaption class="record-caption"><span><i data-lucide="disc-3" aria-hidden="true"></i>ĐĨA Ý TƯỞNG / 04</span><b>Chất riêng. Lên sóng.</b><small>Ảnh cảm hứng</small></figcaption>
+        </figure>
+        <div class="finale-copy">
+          <span class="story-kicker"><i data-lucide="sun" aria-hidden="true"></i>04 / ĐẾN LƯỢT BẠN</span>
+          <h2 id="finale-title">Ý tưởng hay.<br><em>Làm ngay.</em></h2>
+          <p>Đã đến lúc câu chuyện của bạn<br>bước ra ngoài bản nháp.</p>
+          <a class="btn y" href="/auth/register">Bắt đầu chiến dịch<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <a class="finale-workshop" href="#xuong-y-tuong"><i data-lucide="wand-sparkles" aria-hidden="true"></i>Ghé xưởng ý tưởng</a>
+          <a class="finale-details" href="#giai-phap">Còn nhiều điều để khám phá<i data-lucide="arrow-down" aria-hidden="true"></i></a>
+        </div>
+      </section>
+
+      <div class="ldc marketing-collage story-cast" aria-hidden="true">
+        <div class="story-portrait portrait-one" data-story-portrait><figure class="ldp">
+          <span class="clay-story-token tint-a"><i data-lucide="pencil-ruler"></i></span>
+          <figcaption>Bật ý tưởng</figcaption>
+        </figure></div>
+        <div class="story-portrait portrait-two" data-story-portrait><figure class="ldp">
+          <span class="clay-story-token tint-c"><i data-lucide="heart-handshake"></i></span>
+          <figcaption>Kết nối đúng người</figcaption>
+        </figure></div>
+        <div class="story-portrait portrait-three" data-story-portrait><figure class="ldp">
+          <span class="clay-story-token tint-d"><i data-lucide="chart-no-axes-combined"></i></span>
+          <figcaption>Cùng tạo dấu ấn</figcaption>
+        </figure></div>
+        <span class="ldb badge-fit"><i data-lucide="sparkles"></i>AI gợi ý có lý do</span>
+        <span class="ldb badge-risk"><i data-lucide="shield-check"></i>Rủi ro có bằng chứng</span>
+      </div>
+    </div>
+    <div class="story-footnote landing-container">
+      <a href="#chon-nguoi" data-story-next><span data-story-next-label>Từ một ý tưởng đến đúng người.</span><i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      <span class="story-page-number" aria-hidden="true"><b data-story-number>01</b> / 04</span>
+    </div>
+  </div>
+</div>
